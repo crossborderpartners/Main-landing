@@ -1,0 +1,264 @@
+@import "tailwindcss";
+/* Las fuentes (Raleway y Montserrat variables, autoalojadas) se importan en BaseLayout. */
+
+/* No escanear la copia del sitio anterior. */
+@source not "../../legacy";
+
+/* ═══════════════════════════════════════════════
+   TOKENS
+   Paleta exacta del Brand Guidelines v1.0 + derivados.
+   Raleway = títulos. Montserrat = texto, etiquetas, botones e interfaz (brand book).
+═══════════════════════════════════════════════ */
+@theme {
+  /* — Marca (Brand Guidelines) — */
+  --color-cbp-black: #000000;   /* Deep Black */
+  --color-cbp-green: #2BB04A;   /* Cross Green */
+  --color-cbp-bright: #4FD063;  /* Bright Green */
+  --color-cbp-gold: #C9A635;    /* Premium Gold — solo acento */
+  --color-cbp-gray: #808080;    /* Neutral Gray */
+  --color-cbp-white: #FFFFFF;   /* Pure White */
+
+  /* — Derivados (texto accesible, superficies, líneas) — */
+  --color-cbp-ink: #101210;         /* texto principal */
+  --color-cbp-muted: #4E534E;       /* párrafos sobre claro (≈7.5:1) */
+  --color-cbp-subtle: #686D68;      /* texto secundario (≈5:1) */
+  --color-cbp-paper: #F4F4EF;       /* fondo de sección cálido */
+  --color-cbp-sand: #E9E9E2;        /* fondo más profundo / hover */
+  --color-cbp-line: #DEDED6;        /* filetes y bordes */
+  --color-cbp-green-dark: #1B7A33;  /* verde para texto sobre claro (≈5.3:1) */
+  --color-cbp-green-deep: #145C27;  /* verde sobre verde brillante */
+  --color-cbp-green-soft: #E8F5EC;  /* tinte verde */
+  --color-cbp-forest: #0D2614;      /* superficie oscura verdosa */
+  --color-cbp-night: #0B0C0B;       /* superficie oscura (Deep Black suavizado) */
+  --color-cbp-gold-soft: #F6EFD7;
+  --color-cbp-amber: #D9A21B;       /* semáforo amarillo (derivado del dorado) */
+  --color-cbp-red: #D24A3F;         /* semáforo rojo (el del "NO" del brand book) */
+
+  --font-heading: 'Raleway Variable', 'Raleway', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  /* — Profundidad: base → elevado → flotante. Sombras cortas, tintadas, solo donde algo flota. — */
+  --shadow-base: 0 1px 2px rgb(13 38 20 / 0.06);
+  --shadow-raised: 0 1px 2px rgb(13 38 20 / 0.05), 0 12px 28px -14px rgb(13 38 20 / 0.18);
+  --shadow-float: 0 2px 6px rgb(13 38 20 / 0.06), 0 22px 44px -18px rgb(13 38 20 / 0.28);
+  --shadow-glow: none;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --radius-card: 6px;
+}
+
+/* ═══════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════ */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-body);
+    background: var(--color-cbp-white);
+    color: var(--color-cbp-ink);
+    line-height: 1.7;
+    /* Raleway trae números estilo antiguo por defecto: forzamos números de caja alta. */
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-cbp-bright); color: #000; }
+  :focus-visible { outline: 2px solid var(--color-cbp-green); outline-offset: 3px; border-radius: 3px; }
+  img { max-width: 100%; height: auto; }
+  summary::-webkit-details-marker { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   COMPONENTES
+   En @layer components para que las utilidades de Tailwind
+   puedan sobrescribirlos (p. ej. `px-4` sobre `.btn`).
+═══════════════════════════════════════════════ */
+@layer components {
+  /* ── Layout ── */
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+  .section-tight { padding-block: clamp(3rem, 6vw, 4.5rem); }
+
+  /* ── Tipografía ── */
+  .display {
+    font-family: var(--font-heading); font-weight: 800;
+    font-size: clamp(2.6rem, 5.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.035em;
+  }
+  .h2 { font-size: clamp(1.95rem, 3.3vw, 2.8rem); line-height: 1.08; letter-spacing: -0.03em; }
+  .h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-height: 1.22; letter-spacing: -0.02em; }
+  /* Antes: segunda línea liviana en verde. Ahora los titulares van en un solo tono. */
+  .light-part { font-weight: inherit; color: inherit; }
+  .lead { font-size: clamp(1.02rem, 1.25vw, 1.12rem); line-height: 1.7; color: var(--color-cbp-muted); }
+  .on-dark .lead { color: rgb(255 255 255 / 0.74); }
+  /* Etiqueta corta sobre un titular o dato: texto de interfaz, sin versalitas espaciadas. */
+  .eyebrow { font-family: var(--font-body); font-weight: 600; font-size: 0.84rem; letter-spacing: 0; text-transform: none; line-height: 1.4; }
+  .num { font-variant-numeric: lining-nums tabular-nums; }
+
+  /* Subrayado de marca: el trazo del isotipo bajo una palabra clave */
+  .mark { position: relative; white-space: nowrap; }
+  .mark > svg { position: absolute; left: -2%; bottom: -0.16em; width: 104%; height: 0.32em; pointer-events: none; overflow: visible; }
+
+  /* ── Botones ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; letter-spacing: 0;
+    padding: 0.85rem 1.35rem; border-radius: 6px; border: 1px solid transparent; line-height: 1.2;
+    cursor: pointer; user-select: none; white-space: nowrap; text-decoration: none;
+    transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--color-cbp-green); outline-offset: 3px; }
+  .btn[disabled], .btn[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn .btn-arrow { transition: transform 0.3s var(--ease-spring); }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* Hover: cambio de relleno claro y visible (sin brillos ni sombras). */
+  .btn-primary { background: var(--color-cbp-green); color: #000; }
+  .btn-primary:hover { background: var(--color-cbp-bright); }
+  .btn-primary:active { background: #249A40; }
+  .btn-dark { background: var(--color-cbp-ink); color: #fff; }
+  .btn-dark:hover { background: var(--color-cbp-green); color: #000; }
+  .btn-dark:active { background: #249A40; color: #000; }
+  .btn-ghost { background: transparent; color: var(--color-cbp-ink); border-color: rgb(16 18 16 / 0.3); }
+  .btn-ghost:hover { border-color: var(--color-cbp-ink); background: var(--color-cbp-ink); color: #fff; }
+  .btn-ghost:active { background: #000; color: #fff; }
+  .btn-ghost:hover > svg, .btn-ghost:active > svg { color: var(--color-cbp-bright) !important; }
+  .btn-light { background: #fff; color: var(--color-cbp-ink); }
+  .btn-light:hover { background: var(--color-cbp-bright); color: #000; }
+  .btn-light:active { background: var(--color-cbp-green); color: #000; }
+  .btn-ghost-light { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.5); }
+  .btn-ghost-light:hover { border-color: #fff; background: #fff; color: var(--color-cbp-ink); }
+  .btn-ghost-light:active { background: rgb(255 255 255 / 0.85); color: var(--color-cbp-ink); }
+  .btn-ghost-light:hover > svg, .btn-ghost-light:active > svg { color: var(--color-cbp-green-dark) !important; }
+  .btn-sm { padding: 0.62rem 1rem; font-size: 0.84rem; }
+
+  /* Enlace de texto con flecha (subrayado fino que se engrosa al pasar) */
+  .link-arrow {
+    display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-body); font-weight: 600;
+    color: var(--color-cbp-green-dark); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+    text-decoration-color: rgb(27 122 51 / 0.35); border-radius: 2px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+  .link-arrow svg { transition: transform 0.3s var(--ease-spring); }
+  .link-arrow:hover, .card-link:hover .link-arrow { color: var(--color-cbp-ink); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .link-arrow:hover svg, .card-link:hover .link-arrow svg { transform: translateX(4px); }
+  .link-arrow:active { color: #000; }
+  .on-dark .link-arrow { color: var(--color-cbp-bright); text-decoration-color: rgb(79 208 99 / 0.4); }
+  .on-dark .link-arrow:hover, .on-dark .card-link:hover .link-arrow { color: #fff; text-decoration-color: currentColor; }
+
+  /* ── Superficies: base (filete) → elevada → flotante ── */
+  .surface { background: #fff; border: 1px solid var(--color-cbp-line); border-radius: var(--radius-card); }
+  .surface-raised { background: #fff; border: 1px solid var(--color-cbp-line); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); }
+  .surface-float { background: #fff; border-radius: 8px; box-shadow: var(--shadow-float); }
+
+  .card-link { display: block; text-decoration: none; color: inherit; }
+  .card-link:focus-visible { outline: 2px solid var(--color-cbp-green); outline-offset: 4px; }
+  .card-link .card-title { transition: color 0.2s ease; }
+  .card-link:hover .card-title { color: var(--color-cbp-green-dark); }
+  .card-link:active .card-title { color: var(--color-cbp-ink); }
+
+  /* ── Fotografía con tratamiento de color (capa multiply + degradado inferior) ── */
+  .photo { position: relative; overflow: hidden; isolation: isolate; background: var(--color-cbp-forest); border-radius: var(--radius-card); }
+  .photo > img, .photo > picture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo::before { /* capa de color: unifica las fotos con el verde de marca */
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(160deg, rgb(43 176 74 / 0.06), rgb(13 38 20 / 0.22));
+    mix-blend-mode: multiply;
+  }
+  .photo::after { /* degradado inferior suave */
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.22) 0%, transparent 40%);
+  }
+  .photo.photo-shade::after { background: linear-gradient(to top, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.15) 45%, transparent 70%); }
+  .photo.photo-soft::after { background: linear-gradient(to top, rgb(0 0 0 / 0.16) 0%, transparent 40%); }
+  .photo.photo-gold::before { background: linear-gradient(160deg, rgb(201 166 53 / 0.12), rgb(13 38 20 / 0.28)); }
+  .photo-zoom > img { transition: transform 0.9s var(--ease-spring); }
+  .card-link:hover .photo-zoom > img { transform: scale(1.05); }
+  .card-link:active .photo-zoom > img { transform: scale(1.02); }
+
+  /* ── Fondos ── */
+  .bg-hero { background: var(--color-cbp-paper); }
+  .bg-dark { background: var(--color-cbp-night); color: #fff; }
+  /* Grano: ruido SVG muy sutil (solo en superficies oscuras) */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  }
+  .grain > * { position: relative; z-index: 1; }
+
+  /* ── Formularios ── */
+  .field-label { display: block; font-family: var(--font-body); font-weight: 600; font-size: 0.82rem; color: var(--color-cbp-ink); margin-bottom: 0.4rem; }
+  .field-hint { font-size: 0.78rem; color: var(--color-cbp-subtle); margin-top: 0.35rem; line-height: 1.5; }
+  .field {
+    width: 100%; font-family: var(--font-body); font-size: 0.95rem; color: var(--color-cbp-ink);
+    background: #fff; border: 1px solid #CFCFC6; border-radius: 6px; padding: 0.78rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    appearance: none;
+  }
+  .field:hover { border-color: #A9ADA6; }
+  .field:focus { outline: none; border-color: var(--color-cbp-green-dark); box-shadow: 0 0 0 3px rgb(43 176 74 / 0.18); }
+  .field::placeholder { color: #8E928E; }
+  .field:user-invalid { border-color: var(--color-cbp-red); }
+  select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23101210' stroke-width='1.8'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.8rem center; background-size: 1rem; padding-right: 2.4rem;
+  }
+
+  /* ── Opciones seleccionables (herramientas) ── */
+  .choice {
+    position: relative; display: flex; align-items: flex-start; gap: 0.85rem; width: 100%; text-align: left;
+    background: #fff; border: 1px solid var(--color-cbp-line); border-radius: 6px; padding: 0.95rem 1.05rem;
+    cursor: pointer; color: var(--color-cbp-ink);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .choice:hover { border-color: #A9ADA6; background: #FCFCFA; }
+  .choice:active { background: var(--color-cbp-paper); }
+  .choice:focus-visible { outline: 2px solid var(--color-cbp-green); outline-offset: 2px; }
+  .choice[aria-pressed='true'], .choice[aria-checked='true'] {
+    border-color: var(--color-cbp-green-dark); background: var(--color-cbp-green-soft);
+    box-shadow: inset 0 0 0 1px var(--color-cbp-green-dark);
+  }
+  .choice__dot {
+    flex-shrink: 0; margin-top: 0.2rem; width: 1.05rem; height: 1.05rem; border-radius: 999px; border: 1.5px solid #9EA39E;
+    display: grid; place-items: center; transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .choice__dot::after { content: ''; width: 0.42rem; height: 0.42rem; border-radius: 999px; background: #fff; transform: scale(0); transition: transform 0.25s var(--ease-spring); }
+  .choice[aria-pressed='true'] .choice__dot, .choice[aria-checked='true'] .choice__dot { border-color: var(--color-cbp-green-dark); background: var(--color-cbp-green-dark); }
+  .choice[aria-pressed='true'] .choice__dot::after, .choice[aria-checked='true'] .choice__dot::after { transform: scale(1); }
+
+  /* ── Semáforo (puntos planos) ── */
+  .light { width: 0.75rem; height: 0.75rem; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+  .light-green { background: var(--color-cbp-green); }
+  .light-amber { background: var(--color-cbp-amber); }
+  .light-red { background: var(--color-cbp-red); }
+  .light-off { background: #D9DBD6; }
+
+  /* ── Tablas ── */
+  .table-clean { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .table-clean th { text-align: left; font-family: var(--font-body); font-weight: 600; font-size: 0.8rem; color: var(--color-cbp-subtle); padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-cbp-ink); }
+  .table-clean td { padding: 1rem; border-bottom: 1px solid var(--color-cbp-line); vertical-align: top; }
+
+  /* ── Scroll reveal ── */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-spring), transform 0.8s var(--ease-spring); }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media print { .reveal { opacity: 1 !important; transform: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+  /* ── Entrada de paneles (resultados de herramientas) ── */
+  .pop-in { animation: pop-in 0.45s var(--ease-spring) both; }
+  .fade-up { animation: fade-up 0.6s var(--ease-spring) both; }
+}
+
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

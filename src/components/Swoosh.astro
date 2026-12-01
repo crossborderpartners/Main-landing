@@ -1,0 +1,25 @@
+---
+/**
+ * Trazo de marca: la flecha en arco del isotipo de CrossBorder, usada como gráfico grande
+ * (fondos oscuros, franja verde). Decorativo: siempre aria-hidden.
+ */
+interface Props {
+  class?: string;
+  /** fill = trazo sólido; line = solo contorno */
+  variant?: 'fill' | 'line';
+  color?: string;
+}
+const { class: className = '', variant = 'fill', color = 'currentColor' } = Astro.props;
+const d =
+  'M0 600C280 575 600 440 842 152L760 170L1000 40L948 282L898 214C650 500 320 620 0 600Z';
+---
+
+<svg class={className} viewBox="0 0 1000 620" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+  {
+    variant === 'fill' ? (
+      <path d={d} fill={color} />
+    ) : (
+      <path d={d} stroke={color} stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+    )
+  }
+</svg>

@@ -1,0 +1,40 @@
+---
+/** Franja final de llamado a la acción (verde de marca con el trazo del isotipo). */
+import Icon from './Icon.astro';
+import Swoosh from './Swoosh.astro';
+import { PAGES } from '../data/site';
+import { whatsappLink } from '../lib/contact';
+
+interface Props {
+  title?: string;
+  text?: string;
+  waMessage?: string;
+  primary?: { label: string; href: string };
+}
+const {
+  title = '¿Hablamos de tu próxima operación?',
+  text = 'La primera conversación no tiene costo. Llega con tu producto y tu destino en mente; nosotros llegamos con preguntas concretas.',
+  waMessage = 'Hola, CrossBorder Partners. Quiero hablar sobre mi operación de comercio exterior.',
+  primary = { label: 'Agenda una llamada', href: PAGES.contacto.href },
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-cbp-bright text-black">
+  <Swoosh class="pointer-events-none absolute -right-[6%] -bottom-[45%] w-[58%] min-w-[30rem] text-cbp-green" />
+  <div class="wrap relative py-16 lg:py-20 grid lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-16 items-end">
+    <div>
+      <h2 class="h2 max-w-[18ch]">{title}</h2>
+      <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-black/75">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3 lg:justify-end">
+      <a href={primary.href} class="btn btn-dark">
+        {primary.label}
+        <Icon name="arrowRight" class="btn-arrow w-4 h-4" strokeWidth={2.2} />
+      </a>
+      <a href={whatsappLink(waMessage)} target="_blank" rel="noopener" class="btn btn-ghost !border-black/40">
+        <Icon name="whatsapp" class="w-[18px] h-[18px]" />
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>

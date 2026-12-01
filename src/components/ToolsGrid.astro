@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { TOOLS } from '../data/site';
+import coffeeFarmer from '../assets/photos/coffee-farmer.jpg';
+import containerShip from '../assets/photos/container-ship.jpg';
+import zlcTerminal from '../assets/photos/zlc-terminal.jpg';
+import fruitStand from '../assets/photos/fruit-stand.jpg';
+
+const tools = [
+  {
+    ...TOOLS.export,
+    service: 'Exportación',
+    desc: 'Partida arancelaria, empaque, registro sanitario y comprador. Recibes un semáforo con tus brechas y qué hacer con cada una.',
+    meta: '8 preguntas · 3 minutos',
+    cta: 'Hacer el pre-diagnóstico',
+    img: coffeeFarmer,
+    alt: 'Caficultora recolectando café en una finca colombiana',
+  },
+  {
+    ...TOOLS.import,
+    service: 'Importación',
+    desc: 'Flete, seguro, arancel, IVA y gastos en destino con la TRM del día. Te da el rango de lo que cuesta poner tu mercancía en Colombia.',
+    meta: '6 datos · 2 minutos',
+    cta: 'Calcular mi importación',
+    img: containerShip,
+    alt: 'Buque portacontenedores navegando',
+  },
+  {
+    ...TOOLS.zlc,
+    service: 'Trading',
+    desc: 'Cuatro preguntas para saber si comprar, almacenar o distribuir desde la Zona Libre de Colón tiene sentido para tu negocio.',
+    meta: '4 preguntas · 1 minuto',
+    cta: 'Hacer el test',
+    img: zlcTerminal,
+    alt: 'Vista aérea de una terminal de contenedores',
+  },
+  {
+    ...TOOLS.apply,
+    service: 'CrossBorder Hub',
+    desc: '¿Produces en Colombia? Cuéntanos tu producto, volumen y precio. Lo evaluamos para venderlo a compradores mayoristas en Panamá.',
+    meta: '3 pasos · 5 minutos',
+    cta: 'Postular mi producto',
+    img: fruitStand,
+    alt: 'Frutas tropicales colombianas en cajas de madera',
+  },
+];
+---
+
+<section id="herramientas" class="section bg-cbp-paper">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-16 items-end mb-12 lg:mb-16 reveal">
+      <h2 class="h2 max-w-[18ch]">Decide con números antes de pagar.</h2>
+      <p class="lead max-w-md">
+        Las mismas preguntas que hacemos en una primera reunión, convertidas en herramientas gratuitas. Sin registro.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+      {
+        tools.map((t, i) => (
+          <a href={t.href} class="card-link group flex flex-col reveal" style={`transition-delay:${i * 0.05}s`}>
+            <div class="photo photo-zoom aspect-[4/3]">
+              <Image src={t.img} alt={t.alt} widths={[400, 600, 800]} sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" quality={70} />
+            </div>
+            <p class="mt-5 text-[0.8rem] font-semibold text-cbp-green-dark">{t.service}</p>
+            <h3 class="card-title mt-1.5 h3 text-cbp-ink">{t.title}</h3>
+            <p class="mt-2.5 text-[0.9rem] leading-relaxed text-cbp-muted">{t.desc}</p>
+            <p class="mt-3 text-[0.8rem] text-cbp-subtle num">{t.meta}</p>
+            <span class="link-arrow mt-auto pt-5 text-[0.9rem]">
+              {t.cta}
+              <Icon name="arrowRight" class="w-4 h-4" strokeWidth={2.2} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

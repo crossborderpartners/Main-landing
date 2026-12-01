@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import StatsBand from './StatsBand.astro';
+import { PAGES } from '../data/site';
+import team from '../assets/photos/team.jpg';
+
+const differentiators = [
+  {
+    title: 'Red de contactos en la región',
+    text: 'Distribuidores, importadores y operadores logísticos en más de 15 países con los que ya trabajamos.',
+  },
+  {
+    title: 'De la idea al primer despacho',
+    text: 'Acompañamos desde el análisis de mercado hasta que la mercancía llega a destino. Un solo equipo responde.',
+  },
+  {
+    title: 'Presencia en la Zona Libre de Colón',
+    text: 'Operamos en el mayor hub de reexportación de América, no desde la distancia.',
+  },
+];
+
+// PENDIENTE: reemplazar por fotos reales del equipo y de operaciones (sitemap: "Galería de fotos").
+---
+
+<section id="nosotros" class="bg-white pt-[clamp(4.5rem,9vw,7.5rem)]">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-center">
+      <div class="reveal">
+        <h2 class="h2 max-w-[18ch]">Somos el puente entre Colombia, Panamá y el Caribe.</h2>
+        <p class="lead mt-6">
+          CrossBorder Partners es una firma especializada en internacionalización. Acompañamos a empresas que están empezando a vender o
+          comprar fuera de su país, desde la estrategia hasta la ejecución.
+        </p>
+        <p class="mt-4 text-cbp-muted">
+          Nuestro equipo combina comercio exterior, logística internacional y regulación de mercados. Por eso podemos decirte con números si
+          una operación tiene sentido antes de que inviertas en ella.
+        </p>
+        <a href={PAGES.nosotros.href} class="btn btn-dark mt-9">
+          Conoce cómo trabajamos
+          <Icon name="arrowRight" class="btn-arrow w-4 h-4" strokeWidth={2.2} />
+        </a>
+      </div>
+
+      <div class="photo photo-soft aspect-[4/3] reveal" style="transition-delay:0.08s">
+        <Image src={team} alt="Equipo de trabajo revisando una operación" widths={[640, 960, 1280]} sizes="(min-width:1024px) 640px, 100vw" quality={70} />
+      </div>
+    </div>
+
+    <div class="mt-16 lg:mt-24 grid md:grid-cols-3 gap-x-10 reveal">
+      {
+        differentiators.map((d) => (
+          <div class="border-t border-cbp-ink pt-5 pb-8 md:pb-0">
+            <h3 class="font-heading font-bold text-[1.2rem] tracking-tight text-cbp-ink">{d.title}</h3>
+            <p class="mt-2 text-[0.94rem] leading-relaxed text-cbp-muted">{d.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mt-16 lg:mt-24">
+    <StatsBand />
+  </div>
+</section>

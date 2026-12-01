@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import HubSignupForm from './react/HubSignupForm.tsx';
+import avocados from '../assets/photos/avocados.jpg';
+import panamaCity from '../assets/photos/panama-city.jpg';
+import { TOOLS } from '../data/site';
+
+const sides = [
+  {
+    who: 'Si produces en Colombia',
+    title: 'Postula tu producto',
+    text: 'Cuéntanos qué produces, cuánto puedes despachar al mes y a qué precio. Si encaja con lo que piden los compradores en Panamá, lo comercializamos por ti.',
+    points: ['Evaluación de producto, volumen y precio', 'Requisitos de ingreso a Panamá', 'Venta a compradores mayoristas'],
+    cta: 'Postular mi producto',
+    href: TOOLS.apply.href,
+    img: avocados,
+    alt: 'Aguacates colombianos en el árbol',
+  },
+  {
+    who: 'Si compras en Panamá',
+    title: 'Cuenta mayorista y cotizador PYSTA',
+    text: 'Abre tu cuenta mayorista y arma tu pedido de productos colombianos. Recibes la cotización con precios por volumen y condiciones de entrega.',
+    points: ['Solicitud de cuenta mayorista', 'Cotizador de productos PYSTA', 'Entrega en Panamá'],
+    cta: 'Ir al Hub de compradores',
+    href: TOOLS.hub.href,
+    img: panamaCity,
+    alt: 'Ciudad de Panamá frente al mar',
+  },
+];
+---
+
+<section id="hub" class="section bg-cbp-paper">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-16 items-end mb-12 lg:mb-16 reveal">
+      <div>
+        <p class="eyebrow text-cbp-green-dark mb-3">CrossBorder Hub</p>
+        <h2 class="h2 max-w-[20ch]">Productos colombianos para compradores en Panamá.</h2>
+      </div>
+      <p class="lead max-w-md">
+        El Hub conecta a productores colombianos con compradores mayoristas en Panamá. Dos puertas de entrada, según de qué lado estés.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-8 gap-y-14">
+      {
+        sides.map((s, i) => (
+          <a href={s.href} class="card-link group flex flex-col reveal" style={`transition-delay:${i * 0.06}s`}>
+            <div class="photo photo-zoom aspect-[3/2]">
+              <Image src={s.img} alt={s.alt} widths={[480, 720, 960]} sizes="(min-width: 768px) 600px, 100vw" quality={70} />
+            </div>
+            <p class="mt-6 text-[0.84rem] font-semibold text-cbp-green-dark">{s.who}</p>
+            <h3 class="card-title mt-1.5 font-heading font-extrabold text-[1.6rem] tracking-tight text-cbp-ink">{s.title}</h3>
+            <p class="mt-3 text-cbp-muted leading-relaxed max-w-lg">{s.text}</p>
+            <ul class="mt-5 space-y-2">
+              {s.points.map((p) => (
+                <li class="flex items-start gap-2.5 text-[0.92rem] text-cbp-ink">
+                  <Icon name="check" class="mt-[0.2rem] w-4 h-4 shrink-0 text-cbp-green-dark" strokeWidth={2.4} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <span class="link-arrow mt-auto pt-7">
+              {s.cta}
+              <Icon name="arrowRight" class="w-4 h-4" strokeWidth={2.2} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Catálogo en línea: próximamente -->
+    <div class="mt-16 lg:mt-20 border-t border-cbp-ink pt-8 grid lg:grid-cols-[1fr_auto] gap-6 lg:gap-12 items-center reveal">
+      <div>
+        <h3 class="font-heading font-bold text-[1.3rem] tracking-tight text-cbp-ink">Próximamente: catálogo en línea con pedido y pago seguro</h3>
+        <p class="mt-1.5 text-[0.92rem] text-cbp-muted max-w-2xl">Marcas aliadas, filtro por categoría, carrito y portal del comprador. Déjanos tu correo y te avisamos al abrir.</p>
+      </div>
+      <HubSignupForm client:visible />
+    </div>
+  </div>
+</section>

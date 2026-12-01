@@ -1,0 +1,22 @@
+---
+/** Encabezado de sección: etiqueta opcional + titular + bajada (en dos columnas en escritorio). */
+interface Props {
+  kicker?: string;
+  title: string;
+  lead?: string;
+  /** Titular y bajada lado a lado (true) o apilados (false). */
+  split?: boolean;
+  dark?: boolean;
+  width?: string;
+  class?: string;
+}
+const { kicker, title, lead, split = true, dark = false, width = 'max-w-[18ch]', class: className = '' } = Astro.props;
+---
+
+<div class:list={[split && lead ? 'grid lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-16 items-end' : '', 'mb-12 lg:mb-14 reveal', className]}>
+  <div>
+    {kicker && <p class:list={['eyebrow mb-3', dark ? 'text-cbp-bright' : 'text-cbp-green-dark']}>{kicker}</p>}
+    <h2 class:list={['h2', width]}>{title}</h2>
+  </div>
+  {lead && <p class:list={['lead max-w-md', !split && 'mt-5', dark && '!text-white/70']}>{lead}</p>}
+</div>

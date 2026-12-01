@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolHeader from '../../components/ToolHeader.astro';
+import OtherTools from '../../components/OtherTools.astro';
+import Icon from '../../components/Icon.astro';
+import PystaQuote from '../../components/react/PystaQuote.tsx';
+import WholesaleAccountForm from '../../components/react/WholesaleAccountForm.tsx';
+import HubSignupForm from '../../components/react/HubSignupForm.tsx';
+import ProcessRoute from '../../components/react/ProcessRoute.tsx';
+import SectionHead from '../../components/SectionHead.astro';
+import ToolPromo from '../../components/ToolPromo.astro';
+import Faq from '../../components/Faq.astro';
+import fruitStand from '../../assets/photos/fruit-stand.jpg';
+import { HUB_TRACKS } from '../../data/processes';
+import { FAQ_HUB } from '../../data/faqs';
+import panamaCity from '../../assets/photos/panama-city.jpg';
+import { PAGES, TOOLS } from '../../data/site';
+
+const benefits = [
+  { icon: 'tag' as const, title: 'Precios por volumen', text: 'Condiciones mayoristas y descuentos según el tamaño de tu pedido.' },
+  { icon: 'box' as const, title: 'Producto colombiano verificado', text: 'Cada productor pasa por nuestra evaluación de producto, registros y capacidad.' },
+  { icon: 'ship' as const, title: 'Entrega en Panamá', text: 'Coordinamos el transporte y la nacionalización hasta tu bodega o tienda.' },
+];
+---
+
+<BaseLayout
+  title="CrossBorder Hub: productos colombianos para compradores mayoristas en Panamá — CrossBorder Partners"
+  description="El CrossBorder Hub conecta a productores colombianos con compradores mayoristas en Panamá. Postula tu producto o abre tu cuenta mayorista y cotiza por cajas."
+>
+  <ToolHeader
+    crumb="CrossBorder Hub"
+    parent={{ href: PAGES.servicios.href, label: 'Servicios' }}
+    tag="Servicio 06 · CrossBorder Hub"
+    title="Productos colombianos,"
+    light="al por mayor en Panamá."
+    intro="El Hub conecta a productores colombianos con compradores mayoristas en Panamá. Elige tu lado y te mostramos cómo funciona."
+    meta={['Para productores en Colombia', 'Para compradores en Panamá', 'Entrega en Panamá']}
+    size="lg"
+    img={panamaCity}
+    alt="Ciudad de Panamá frente al mar"
+  />
+
+  <!-- Beneficios -->
+  <div class="bg-white border-b border-cbp-line">
+    <ul class="wrap grid md:grid-cols-3">
+      {
+        benefits.map((b, i) => (
+          <li class={`flex gap-4 py-7 ${i > 0 ? 'md:pl-8 md:border-l border-t md:border-t-0 border-cbp-line' : 'md:pr-8'}`}>
+            <Icon name={b.icon} class="mt-0.5 w-6 h-6 shrink-0 text-cbp-green-dark" strokeWidth={1.6} />
+            <span>
+              <span class="block font-heading font-bold text-cbp-ink">{b.title}</span>
+              <span class="block mt-1 text-[0.86rem] leading-snug text-cbp-muted">{b.text}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Cómo funciona: productor / comprador -->
+  <section class="section bg-white">
+    <div class="wrap">
+      <SectionHead
+        kicker="Cómo funciona"
+        title="Dos puertas de entrada, un mismo Hub."
+        lead="Elige si produces en Colombia o compras en Panamá y recorre el proceso paso a paso."
+      />
+      <ProcessRoute client:visible tracks={HUB_TRACKS} serviceLabel="Servicio" />
+    </div>
+  </section>
+
+  <ToolPromo
+    kicker="Para productores colombianos"
+    title="¿Produces en Colombia? Postula tu producto."
+    text="Cuéntanos qué produces, cuánto puedes despachar al mes y a qué precio. Evaluamos cada postulación frente a lo que piden los compradores mayoristas en Panamá."
+    meta={['3 pasos', '5 minutos', 'Sin costo']}
+    cta={{ label: 'Postular mi producto', href: TOOLS.apply.href }}
+    img={fruitStand}
+    alt="Frutas tropicales colombianas en cajas"
+  />
+
+  <!-- Cotizador -->
+  <section id="cotizador" class="section bg-cbp-paper scroll-mt-20">
+    <div class="wrap">
+      <div class="grid lg:grid-cols-[1.25fr_1fr] gap-5 lg:gap-12 items-end mb-10">
+        <div>
+          <p class="eyebrow text-cbp-green-dark mb-3">Cotizador PYSTA</p>
+          <h2 class="h2">Arma tu pedido en cajas.</h2>
+        </div>
+        <p class="lead max-w-md">Elige las referencias y la cantidad. Te respondemos con la cotización formal y la fecha de entrega.</p>
+      </div>
+      <PystaQuote client:visible />
+    </div>
+  </section>
+
+  <!-- Cuenta mayorista -->
+  <section id="cuenta-mayorista" class="section bg-white">
+    <div class="wrap grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-16 items-start">
+      <div class="lg:sticky lg:top-28">
+        <p class="eyebrow text-cbp-green-dark mb-3">Cuenta mayorista</p>
+        <h2 class="h2 max-w-[14ch]">Solicita tu cuenta mayorista.</h2>
+        <p class="lead mt-6">Con la cuenta accedes a precios mayoristas, pedidos recurrentes y, cuando abra, al catálogo en línea con pago seguro.</p>
+        <div class="mt-8 border-t border-cbp-line pt-5">
+          <p class="font-heading font-bold text-[0.9rem]">¿Eres productor en Colombia?</p>
+          <a href={TOOLS.apply.href} class="link-arrow mt-2 text-[0.88rem]">
+            Postula tu producto
+            <Icon name="arrowRight" class="w-4 h-4" strokeWidth={2.2} />
+          </a>
+        </div>
+      </div>
+      <WholesaleAccountForm client:visible />
+    </div>
+  </section>
+
+  <!-- Catálogo próximamente -->
+  <section class="section-tight bg-dark on-dark">
+    <div class="wrap grid md:grid-cols-[1fr_auto] gap-8 items-center">
+      <div>
+        <p class="eyebrow text-cbp-bright">Próximamente</p>
+        <p class="mt-3 font-heading font-extrabold text-2xl sm:text-3xl tracking-tight">Catálogo en línea con carrito y pago seguro</p>
+        <p class="mt-2 text-white/65 max-w-xl">Catálogo de marcas aliadas, filtro por marca y categoría, ficha de producto, checkout y portal del comprador.</p>
+      </div>
+      <div class="rounded-[6px] bg-white p-4">
+        <HubSignupForm client:visible />
+      </div>
+    </div>
+  </section>
+
+  <Faq items={FAQ_HUB} />
+  <OtherTools current="hub" />
+</BaseLayout>

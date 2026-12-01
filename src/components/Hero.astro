@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import HeroVideo from './react/HeroVideo.tsx';
+import { AREAS } from '../data/services';
+import { PAGES } from '../data/site';
+import { whatsappLink } from '../lib/contact';
+
+const wa = whatsappLink('Hola, CrossBorder Partners. Vi su página web y quiero hablar sobre mi operación de comercio exterior.');
+
+const AREA_ICON = { exportar: 'export', importar: 'import', panama: 'building', zlc: 'ship' } as const;
+const AREA_SHORT = { exportar: 'Exportar', importar: 'Importar', panama: 'Vender en Panamá', zlc: 'Zona Libre de Colón' } as const;
+const AREA_HREF = { exportar: PAGES.exportar.href, importar: PAGES.importar.href, panama: PAGES.hub.href, zlc: PAGES.zlc.href } as const;
+
+// Video libre de derechos (Mixkit), montado en 7 etapas: origen → bodega → transporte → puerto → tránsito → destino → entrega.
+const video = {
+  poster: '/video/proceso-comercio-exterior-poster.webp',
+  desktop: '/video/proceso-comercio-exterior-720.mp4',
+  mobile: '/video/proceso-comercio-exterior-480.mp4',
+};
+---
+
+<section class="relative bg-white pt-[76px]">
+  <link rel="preload" as="image" href={video.poster} fetchpriority="high" />
+  <!-- Video a sangre dentro de un marco con margen -->
+  <div class="p-2 sm:p-3">
+    <div class="relative isolate flex flex-col justify-end overflow-hidden rounded-[12px] sm:rounded-[16px] bg-cbp-forest bg-cover bg-center min-h-[36rem] h-[calc(100svh-100px)] max-h-[54rem]" style={`background-image:url(${video.poster})`}>
+      <HeroVideo client:load poster={video.poster} src={{ desktop: video.desktop, mobile: video.mobile }} />
+      <!-- Capa de color de marca + degradados de lectura -->
+      <div class="absolute inset-0 -z-10 mix-blend-multiply pointer-events-none" style="background:linear-gradient(160deg, rgb(43 176 74 / 0.10), rgb(13 38 20 / 0.40))"></div>
+      <div
+        class="absolute inset-0 -z-10 pointer-events-none"
+        style="background:linear-gradient(90deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.32) 48%, rgb(0 0 0 / 0.05) 78%), linear-gradient(to top, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0) 60%)"
+      >
+      </div>
+
+      <div class="wrap order-first pb-8 sm:pb-10 lg:pb-12 text-white">
+        <h1 class="display max-w-[16ch] fade-up">
+          Conectamos negocios más allá de las{' '}<span class="mark"
+            >fronteras.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"
+              ><path d="M2 21C92 18 196 12 296 2L299 7C200 16 102 22 2 23Z" fill="#4FD063"></path></svg
+            ></span
+          >
+        </h1>
+        <p class="mt-7 max-w-[35rem] text-[1.05rem] sm:text-[1.12rem] leading-relaxed text-white/85 fade-up" style="animation-delay:0.08s">
+          Asesoramos a empresas colombianas para exportar, importar y vender en Panamá, con operación propia en la Zona Libre de Colón.
+          Cada servicio tiene alcance, plazo y precio claros desde la primera conversación.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-3 fade-up" style="animation-delay:0.14s">
+          <a href="#servicios" class="btn btn-primary">
+            Encuentra tu servicio
+            <Icon name="arrowRight" class="btn-arrow w-4 h-4" strokeWidth={2.2} />
+          </a>
+          <a href={wa} target="_blank" rel="noopener" class="btn btn-ghost-light">
+            <Icon name="whatsapp" class="w-[18px] h-[18px]" />
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Qué hacemos: una página por área -->
+  <nav class="wrap" aria-label="Qué quieres hacer">
+    <ul class="grid grid-cols-2 lg:grid-cols-4 border-b border-cbp-line">
+      {
+        AREAS.map((a, i) => (
+          <li class={`border-cbp-line ${i > 0 ? 'lg:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''}`}>
+            <a
+              href={AREA_HREF[a.id]}
+              class="group relative flex h-full flex-col gap-3 px-4 sm:px-6 py-7 lg:py-9 transition-colors duration-200 hover:bg-cbp-paper active:bg-cbp-sand"
+            >
+              <span class="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-cbp-green transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
+              <Icon name={AREA_ICON[a.id]} class="w-7 h-7 text-cbp-green-dark transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.6} />
+              <span class="flex items-center gap-2 font-heading font-bold text-[1.05rem] sm:text-[1.15rem] tracking-tight text-cbp-ink transition-colors duration-200 group-hover:text-cbp-green-dark">
+                {AREA_SHORT[a.id]}
+                <Icon name="arrowRight" class="w-4 h-4 opacity-0 -translate-x-1 transition-[opacity,transform] duration-300 group-hover:opacity-100 group-hover:translate-x-0" strokeWidth={2.2} />
+              </span>
+              <span class="text-[0.84rem] leading-snug text-cbp-subtle">{a.hint}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</section>

@@ -1,0 +1,34 @@
+---
+/** Franja de cifras en verde de marca, con el trazo del isotipo. */
+import Swoosh from './Swoosh.astro';
+
+// PENDIENTE: confirmar estas cifras con el equipo (venían del sitio anterior).
+const stats = [
+  { value: '15+', label: 'países atendidos' },
+  { value: '200+', label: 'empresas conectadas' },
+  { value: '8', label: 'años en comercio exterior' },
+];
+const sectors = ['agroindustria', 'alimentos y bebidas', 'manufactura', 'retail y consumo', 'logística', 'tecnología'];
+---
+
+<div class="relative overflow-hidden bg-cbp-bright text-black">
+  <Swoosh class="pointer-events-none absolute -right-[8%] -bottom-[38%] w-[62%] min-w-[34rem] text-cbp-green" />
+  <div class="wrap relative py-14 lg:py-16">
+    <dl class="grid grid-cols-3 gap-6 max-w-3xl">
+      {
+        stats.map((s) => (
+          <div>
+            <dt class="sr-only">{s.label}</dt>
+            <dd>
+              <span class="block font-heading font-extrabold text-[2.6rem] sm:text-6xl lg:text-7xl leading-none tracking-tight num">{s.value}</span>
+              <span class="block mt-3 text-[0.85rem] sm:text-[0.95rem] font-medium leading-snug text-black/75">{s.label}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-10 max-w-2xl text-[0.95rem] leading-relaxed">
+      <strong class="font-semibold">Sectores en los que trabajamos:</strong>{' '}{sectors.join(', ')}.
+    </p>
+  </div>
+</div>

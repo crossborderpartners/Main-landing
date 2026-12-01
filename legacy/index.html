@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossBorder Partners — Expansión Global para tu Negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cbp-black':   '#111111',
+            'cbp-dark':    '#1A1A1A',
+            'cbp-green':   '#1F5C1F',
+            'cbp-bright':  '#4DC423',
+            'cbp-gold':    '#C8A84B',
+            'cbp-gray':    '#8C8C8C',
+            'cbp-light':   '#F4F4F2',
+          },
+          fontFamily: {
+            heading: ['Raleway', 'sans-serif'],
+            body:    ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: #111111; color: #F4F4F2; overflow-x: hidden; }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ── Nav ── */
+    .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .nav-link {
+      font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 0.78rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #F4F4F2;
+      position: relative; padding-bottom: 2px; transition: color 0.25s ease;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: #4DC423; transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .nav-link:hover { color: #4DC423; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(31,92,31,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(77,196,35,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,168,75,0.06) 0%, transparent 50%),
+        #111111;
+    }
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(77,196,35,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77,196,35,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Globe SVG decoration ── */
+    .globe-ring {
+      position: absolute;
+      border: 1px solid rgba(77,196,35,0.12);
+      border-radius: 50%;
+      animation: spin-slow linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    @keyframes spin-rev { to { transform: rotate(-360deg); } }
+
+    /* ── Headline ── */
+    .hero-headline {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+    }
+
+    /* ── Green gradient text ── */
+    .text-green-grad {
+      background: linear-gradient(135deg, #4DC423 0%, #1F5C1F 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gold-grad {
+      background: linear-gradient(135deg, #C8A84B 0%, #E8CC7A 60%, #C8A84B 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── CTA buttons ── */
+    .btn-primary {
+      font-family: 'Raleway', sans-serif; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; font-size: 0.8rem;
+      background: linear-gradient(135deg, #4DC423, #2D8A12);
+      color: #fff; border-radius: 4px; padding: 14px 32px;
+      box-shadow: 0 4px 20px rgba(77,196,35,0.3), 0 1px 3px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block; cursor: pointer; border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(77,196,35,0.45), 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      font-family: 'Raleway', sans-serif; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; font-size: 0.8rem;
+      border: 1.5px solid rgba(244,244,242,0.35); color: #F4F4F2;
+      border-radius: 4px; padding: 13px 32px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      display: inline-block; cursor: pointer; background: transparent;
+    }
+    .btn-outline:hover { border-color: #4DC423; color: #4DC423; }
+
+    /* ── Stat counters ── */
+    .stat-card {
+      border: 1px solid rgba(77,196,35,0.15);
+      background: rgba(31,92,31,0.08);
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── Section divider diagonal ── */
+    .diagonal-bottom {
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    }
+    .diagonal-top {
+      clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ── Sector cards ── */
+    .sector-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .sector-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(77,196,35,0.5);
+      box-shadow: 0 12px 40px rgba(77,196,35,0.15), 0 4px 12px rgba(0,0,0,0.4);
+      background: rgba(77,196,35,0.06);
+    }
+    .sector-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(77,196,35,0.25), rgba(31,92,31,0.35));
+      border: 1px solid rgba(77,196,35,0.4);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Service cards ── */
+    .service-card {
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* ── Guyana section ── */
+    .guyana-bg {
+      background:
+        radial-gradient(ellipse 70% 80% at 0% 50%, rgba(31,92,31,0.25) 0%, transparent 60%),
+        #0D1F0D;
+    }
+
+    /* ── Timeline dots ── */
+    .timeline-dot {
+      width: 12px; height: 12px;
+      background: #4DC423;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(77,196,35,0.2);
+      flex-shrink: 0;
+    }
+
+    /* ── Contact section ── */
+    .contact-bg {
+      background:
+        radial-gradient(ellipse 100% 80% at 50% 100%, rgba(31,92,31,0.3) 0%, transparent 60%),
+        #111111;
+    }
+
+    /* ── Form inputs ── */
+    .form-input {
+      font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      color: #F4F4F2; border-radius: 6px; padding: 12px 16px; width: 100%;
+      outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-input:focus {
+      border-color: #4DC423;
+      box-shadow: 0 0 0 3px rgba(77,196,35,0.12);
+    }
+    .form-input::placeholder { color: rgba(244,244,242,0.3); }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Ensure print/no-JS shows content */
+    @media print { .reveal { opacity: 1 !important; transform: none !important; } }
+
+    /* ── Language toggle ── */
+    .lang-btn {
+      font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.1em; padding: 4px 10px; border-radius: 3px;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .lang-btn.active { background: #4DC423; color: #111; }
+    .lang-btn:not(.active) { color: rgba(244,244,242,0.5); }
+    .lang-btn:not(.active):hover { color: #F4F4F2; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.4s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    /* ── Marquee ── */
+    .marquee-track {
+      display: flex; gap: 48px; white-space: nowrap;
+      animation: marquee 30s linear infinite;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(17,17,17,0.85);" >
+  <div class="nav-blur" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-3 flex-shrink-0">
+        <img src="brand_assets/logo_prinicpal_oscuro_trans.png" alt="CrossBorder Partners" class="h-9 w-auto" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#inicio"    class="nav-link">Inicio</a>
+        <a href="#nosotros"  class="nav-link">Quiénes Somos</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#hub"       class="nav-link">CrossBorder Hub</a>
+        <a href="#contacto"  class="nav-link">Contacto</a>
+      </div>
+
+      <!-- Right side -->
+      <div class="hidden lg:flex items-center gap-4">
+        <div class="flex items-center gap-1 border border-white/10 rounded px-1 py-1">
+          <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
+          <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+        </div>
+        <a href="#contacto" class="btn-primary text-sm py-2 px-5">Hablemos</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()">
+        <span class="block w-6 h-0.5 bg-cbp-light transition-transform duration-300"></span>
+        <span class="block w-6 h-0.5 bg-cbp-light transition-opacity duration-300"></span>
+        <span class="block w-6 h-0.5 bg-cbp-light transition-transform duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu">
+      <div class="px-6 pb-6 flex flex-col gap-4 border-t border-white/06">
+        <a href="#inicio"    class="nav-link mt-4">Inicio</a>
+        <a href="#nosotros"  class="nav-link">Quiénes Somos</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#hub"       class="nav-link">CrossBorder Hub</a>
+        <a href="#contacto"  class="nav-link">Contacto</a>
+        <a href="#contacto" class="btn-primary mt-2 text-center">Hablemos</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section id="inicio" class="hero-bg hero-grid relative min-h-screen flex items-center pt-16 overflow-hidden">
+
+  <!-- Globe rings decoration -->
+  <div class="globe-ring absolute" style="width:500px;height:500px;right:-100px;top:50%;transform:translateY(-50%);animation-duration:40s;"></div>
+  <div class="globe-ring absolute" style="width:360px;height:360px;right:-30px;top:50%;transform:translateY(-50%);animation-duration:28s;animation-direction:reverse;border-color:rgba(200,168,75,0.1)"></div>
+  <div class="globe-ring absolute" style="width:220px;height:220px;right:40px;top:50%;transform:translateY(-50%);animation-duration:18s;border-color:rgba(77,196,35,0.18)"></div>
+
+  <!-- Glow blob -->
+  <div class="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full"
+       style="background:radial-gradient(circle,rgba(31,92,31,0.4) 0%,transparent 70%);filter:blur(60px);pointer-events:none;"></div>
+
+  <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Left: Copy -->
+    <div>
+      <div class="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full"
+           style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.25);">
+        <span class="w-1.5 h-1.5 rounded-full bg-cbp-bright animate-pulse"></span>
+        <span class="font-heading font-700 text-xs tracking-widest text-cbp-bright uppercase">Expansión Global Estratégica</span>
+      </div>
+
+      <h1 class="hero-headline text-5xl md:text-6xl xl:text-7xl mb-6" style="font-family:'Raleway',sans-serif;font-weight:900;">
+        Tu negocio,<br/>
+        <span class="text-green-grad">sin fronteras.</span>
+      </h1>
+
+      <p class="text-cbp-gray font-body leading-relaxed text-base mb-8 max-w-lg" style="line-height:1.75;">
+        Conectamos empresas emergentes con los mercados globales. Consultoría de exportación e importación, trading en la Zona Libre de Colón y acceso al mercado de Guyana.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mb-12">
+        <a href="#servicios" class="btn-primary">Explorar Servicios</a>
+        <a href="#nosotros"  class="btn-outline">Conoce el Equipo</a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="stat-card p-4 text-center">
+          <div class="text-2xl font-heading font-900 text-green-grad mb-1" style="font-family:'Raleway',sans-serif;">15+</div>
+          <div class="text-xs text-cbp-gray font-body leading-tight">Países<br/>atendidos</div>
+        </div>
+        <div class="stat-card p-4 text-center">
+          <div class="text-2xl font-heading font-900 text-green-grad mb-1" style="font-family:'Raleway',sans-serif;">200+</div>
+          <div class="text-xs text-cbp-gray font-body leading-tight">Empresas<br/>conectadas</div>
+        </div>
+        <div class="stat-card p-4 text-center">
+          <div class="text-2xl font-heading font-900 text-green-grad mb-1" style="font-family:'Raleway',sans-serif;">8</div>
+          <div class="text-xs text-cbp-gray font-body leading-tight">Años de<br/>experiencia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Visual -->
+    <div class="relative hidden lg:block">
+      <div class="relative w-full aspect-square max-w-md mx-auto">
+        <!-- Outer ring with meridians effect -->
+        <svg viewBox="0 0 400 400" class="absolute inset-0 w-full h-full opacity-20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="200" r="190" stroke="#4DC423" stroke-width="0.5"/>
+          <circle cx="200" cy="200" r="140" stroke="#4DC423" stroke-width="0.5"/>
+          <circle cx="200" cy="200" r="90"  stroke="#4DC423" stroke-width="0.5"/>
+          <ellipse cx="200" cy="200" rx="190" ry="80" stroke="#4DC423" stroke-width="0.5"/>
+          <ellipse cx="200" cy="200" rx="190" ry="140" stroke="#4DC423" stroke-width="0.5"/>
+          <line x1="200" y1="10" x2="200" y2="390" stroke="#4DC423" stroke-width="0.5"/>
+          <line x1="10"  y1="200" x2="390" y2="200" stroke="#4DC423" stroke-width="0.5"/>
+          <line x1="55"  y1="55"  x2="345" y2="345" stroke="#4DC423" stroke-width="0.5"/>
+          <line x1="345" y1="55"  x2="55"  y2="345" stroke="#4DC423" stroke-width="0.5"/>
+        </svg>
+        <!-- Logo centered -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <img src="brand_assets/logo_simple_trans.png" alt="CBP Icon" class="w-48 h-48 object-contain drop-shadow-2xl"
+               style="filter:drop-shadow(0 0 40px rgba(77,196,35,0.4));" />
+        </div>
+        <!-- Orbiting dot -->
+        <div class="absolute inset-0" style="animation:spin-slow 12s linear infinite;">
+          <div class="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-cbp-bright"
+               style="box-shadow:0 0 12px rgba(77,196,35,0.8);"></div>
+        </div>
+        <div class="absolute inset-0" style="animation:spin-rev 20s linear infinite;">
+          <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full"
+               style="background:#C8A84B;box-shadow:0 0 10px rgba(200,168,75,0.8);"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+    <span class="text-xs font-heading tracking-widest uppercase text-cbp-gray">Scroll</span>
+    <div class="w-0.5 h-10 bg-gradient-to-b from-cbp-bright to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     MARQUEE TICKER
+════════════════════════════════════════════════ -->
+<div class="overflow-hidden py-4" style="background:#1A1A1A;border-top:1px solid rgba(77,196,35,0.15);border-bottom:1px solid rgba(77,196,35,0.15);">
+  <div class="marquee-track">
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">Exportación ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Importación ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">Zona Libre de Colón ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Mercado Guyana ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">Trading Internacional ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Expansión Global ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">CrossBorder Hub ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Consultoría Estratégica ✦</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">Exportación ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Importación ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">Zona Libre de Colón ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Mercado Guyana ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">Trading Internacional ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Expansión Global ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-green opacity-80">CrossBorder Hub ✦</span>
+    <span class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gray opacity-60">Consultoría Estratégica ✦</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTORS
+════════════════════════════════════════════════ -->
+<section class="py-24 relative" style="background:#141414;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full"
+           style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.3);">
+        <span class="text-xs font-heading font-700 tracking-widest text-cbp-bright uppercase">Sectores</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-900 mb-4" style="letter-spacing:-0.02em;">
+        Industrias que<br/><span class="text-green-grad">impulsamos</span>
+      </h2>
+      <p class="text-cbp-gray font-body max-w-xl mx-auto" style="line-height:1.75;">
+        Experiencia profunda en los sectores con mayor potencial de crecimiento internacional.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+
+      <!-- Agro -->
+      <div class="sector-card p-5 flex flex-col items-center gap-3 text-center reveal" style="transition-delay:0.05s">
+        <div class="sector-icon">
+          <svg class="w-6 h-6 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1M4.22 4.22l.707.707m12.02 12.02.707.707M3 12h1m16 0h1M4.927 19.073l.707-.707M18.366 4.634l.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-heading font-700 uppercase tracking-wide text-cbp-light">Agro-<br/>industria</span>
+      </div>
+
+      <!-- Tech -->
+      <div class="sector-card p-5 flex flex-col items-center gap-3 text-center reveal" style="transition-delay:0.10s">
+        <div class="sector-icon">
+          <svg class="w-6 h-6 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <span class="text-xs font-heading font-700 uppercase tracking-wide text-cbp-light">Tecnología<br/>& Software</span>
+      </div>
+
+      <!-- Manufactura -->
+      <div class="sector-card p-5 flex flex-col items-center gap-3 text-center reveal" style="transition-delay:0.15s">
+        <div class="sector-icon">
+          <svg class="w-6 h-6 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-heading font-700 uppercase tracking-wide text-cbp-light">Manufactura<br/>& Industria</span>
+      </div>
+
+      <!-- Retail -->
+      <div class="sector-card p-5 flex flex-col items-center gap-3 text-center reveal" style="transition-delay:0.20s">
+        <div class="sector-icon">
+          <svg class="w-6 h-6 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-heading font-700 uppercase tracking-wide text-cbp-light">Retail &<br/>Consumo</span>
+      </div>
+
+      <!-- Logística -->
+      <div class="sector-card p-5 flex flex-col items-center gap-3 text-center reveal" style="transition-delay:0.25s">
+        <div class="sector-icon">
+          <svg class="w-6 h-6 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-heading font-700 uppercase tracking-wide text-cbp-light">Logística &<br/>Supply Chain</span>
+      </div>
+
+      <!-- Alimentos -->
+      <div class="sector-card p-5 flex flex-col items-center gap-3 text-center reveal" style="transition-delay:0.30s">
+        <div class="sector-icon">
+          <svg class="w-6 h-6 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18z"/>
+          </svg>
+        </div>
+        <span class="text-xs font-heading font-700 uppercase tracking-wide text-cbp-light">Alimentos &<br/>Bebidas</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT / WHO WE ARE
+════════════════════════════════════════════════ -->
+<section id="nosotros" class="py-24 relative overflow-hidden" style="background:#181818;">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background:radial-gradient(ellipse 60% 70% at 90% 50%,rgba(31,92,31,0.18) 0%,transparent 70%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Left: Image collage -->
+    <div class="relative reveal">
+      <div class="relative">
+        <img src="https://placehold.co/560x400/1A2E1A/4DC423?text=CrossBorder+Team" alt="Equipo CrossBorder Partners"
+             class="w-full rounded-2xl object-cover"
+             style="box-shadow:0 32px 80px rgba(0,0,0,0.6);"/>
+        <div class="absolute inset-0 rounded-2xl"
+             style="background:linear-gradient(to top,rgba(17,17,17,0.4) 0%,transparent 50%);"></div>
+
+        <!-- Floating badge -->
+        <div class="absolute -bottom-6 -right-4 stat-card px-5 py-4 rounded-xl"
+             style="background:rgba(17,17,17,0.95);border:1px solid rgba(77,196,35,0.3);">
+          <div class="text-xl font-heading font-900 text-green-grad" style="font-family:'Raleway',sans-serif;">+8 años</div>
+          <div class="text-xs text-cbp-gray font-body">en comercio internacional</div>
+        </div>
+
+        <!-- Gold accent line -->
+        <div class="absolute -left-4 top-8 w-1.5 h-24 rounded-full"
+             style="background:linear-gradient(to bottom,#C8A84B,transparent);"></div>
+      </div>
+    </div>
+
+    <!-- Right: Copy -->
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full"
+           style="background:rgba(200,168,75,0.08);border:1px solid rgba(200,168,75,0.25);">
+        <span class="text-xs font-heading font-700 tracking-widest text-cbp-gold uppercase">Quiénes Somos</span>
+      </div>
+
+      <h2 class="text-4xl md:text-5xl font-heading font-900 mb-6" style="letter-spacing:-0.02em;line-height:1.1;">
+        Somos el puente<br/>hacia los <span class="text-green-grad">mercados globales</span>
+      </h2>
+
+      <p class="text-cbp-gray font-body mb-6" style="line-height:1.75;">
+        CrossBorder Partners es una firma especializada en internacionalización empresarial. Acompañamos a empresas emergentes desde la estrategia hasta la ejecución, facilitando su ingreso a nuevos mercados con inteligencia comercial y redes establecidas.
+      </p>
+
+      <p class="text-cbp-gray font-body mb-8" style="line-height:1.75;">
+        Nuestro equipo combina experiencia en comercio exterior, logística internacional y regulaciones de mercado — brindando una ventaja competitiva real desde el primer día.
+      </p>
+
+      <!-- Differentiators -->
+      <div class="space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="timeline-dot mt-1.5"></div>
+          <div>
+            <p class="font-heading font-700 text-sm text-cbp-light mb-0.5">Red de contactos internacional</p>
+            <p class="text-xs text-cbp-gray font-body leading-relaxed">Acceso a distribuidores, importadores y socios estratégicos en más de 15 países.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="timeline-dot mt-1.5"></div>
+          <div>
+            <p class="font-heading font-700 text-sm text-cbp-light mb-0.5">Acompañamiento end-to-end</p>
+            <p class="text-xs text-cbp-gray font-body leading-relaxed">Desde el análisis de mercado hasta la primera exportación exitosa.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="timeline-dot mt-1.5"></div>
+          <div>
+            <p class="font-heading font-700 text-sm text-cbp-light mb-0.5">Expertise en Zona Libre de Colón</p>
+            <p class="text-xs text-cbp-gray font-body leading-relaxed">Presencia activa en el hub de reexportación más importante de Latinoamérica.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <a href="#contacto" class="btn-primary">Conectar con un experto</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════ -->
+<section id="servicios" class="py-24 relative overflow-hidden" style="background:#111111;">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background:radial-gradient(ellipse 80% 50% at 50% 100%,rgba(31,92,31,0.1) 0%,transparent 60%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full"
+           style="background:rgba(77,196,35,0.08);border:1px solid rgba(77,196,35,0.2);">
+        <span class="text-xs font-heading font-700 tracking-widest text-cbp-bright uppercase">Servicios</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-900 mb-4" style="letter-spacing:-0.02em;">
+        Soluciones para<br/><span class="text-green-grad">escalar globalmente</span>
+      </h2>
+      <p class="text-cbp-gray font-body max-w-xl mx-auto" style="line-height:1.75;">
+        Tres pilares de servicio diseñados para llevar tu empresa al siguiente nivel internacional.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Exportación -->
+      <div class="service-card reveal" style="transition-delay:0.05s;">
+        <div style="background:linear-gradient(145deg,#1E3A1E,#152415);border:1px solid rgba(77,196,35,0.3);border-radius:16px;padding:32px;height:100%;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+               style="background:linear-gradient(135deg,rgba(77,196,35,0.2),rgba(31,92,31,0.3));border:1px solid rgba(77,196,35,0.35);">
+            <svg class="w-6 h-6" fill="none" stroke="#4DC423" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </div>
+          <div class="text-xs font-heading font-700 tracking-widest text-cbp-bright uppercase mb-3">01 — Exportación</div>
+          <h3 class="text-xl font-heading font-800 text-cbp-light mb-3" style="line-height:1.2;">Consultoría de Exportación</h3>
+          <p class="text-sm text-cbp-gray font-body mb-6" style="line-height:1.75;">
+            Identificamos mercados objetivo, preparamos tu producto para la exportación y gestionamos toda la documentación aduanera y logística necesaria.
+          </p>
+          <ul class="space-y-2 mb-8">
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full bg-cbp-bright flex-shrink-0"></span>Análisis de mercados destino
+            </li>
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full bg-cbp-bright flex-shrink-0"></span>Documentación y trámites aduaneros
+            </li>
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full bg-cbp-bright flex-shrink-0"></span>Conexión con compradores internacionales
+            </li>
+          </ul>
+          <a href="#contacto" class="btn-primary text-sm py-2.5 px-5">Consultar →</a>
+        </div>
+      </div>
+
+      <!-- Importación -->
+      <div class="service-card reveal" style="transition-delay:0.12s;">
+        <div style="background:linear-gradient(145deg,#2A2210,#1E1A08);border:1px solid rgba(200,168,75,0.35);border-radius:16px;padding:32px;height:100%;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+               style="background:linear-gradient(135deg,rgba(200,168,75,0.2),rgba(180,140,30,0.15));border:1px solid rgba(200,168,75,0.4);">
+            <svg class="w-6 h-6" fill="none" stroke="#C8A84B" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
+            </svg>
+          </div>
+          <div class="text-xs font-heading font-700 tracking-widest text-cbp-gold uppercase mb-3">02 — Importación</div>
+          <h3 class="text-xl font-heading font-800 text-cbp-light mb-3" style="line-height:1.2;">Consultoría de Importación</h3>
+          <p class="text-sm text-cbp-gray font-body mb-6" style="line-height:1.75;">
+            Facilitamos la importación de productos con cumplimiento regulatorio total, optimizando costos arancelarios y tiempos de internación.
+          </p>
+          <ul class="space-y-2 mb-8">
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full bg-cbp-gold flex-shrink-0"></span>Clasificación arancelaria
+            </li>
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full bg-cbp-gold flex-shrink-0"></span>Negociación con proveedores internacionales
+            </li>
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full bg-cbp-gold flex-shrink-0"></span>Despacho aduanero eficiente
+            </li>
+          </ul>
+          <a href="#contacto" style="font-family:'Raleway',sans-serif;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8rem;background:linear-gradient(135deg,#C8A84B,#A08030);color:#111;border-radius:4px;padding:10px 20px;display:inline-block;box-shadow:0 4px 20px rgba(200,168,75,0.25);transition:transform 0.2s ease;"
+             onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Consultar →</a>
+        </div>
+      </div>
+
+      <!-- Trading ZLC -->
+      <div class="service-card reveal" style="transition-delay:0.20s;">
+        <div style="background:linear-gradient(145deg,#1E1E3A,#14142A);border:1px solid rgba(100,130,220,0.3);border-radius:16px;padding:32px;height:100%;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+               style="background:linear-gradient(135deg,rgba(77,100,196,0.2),rgba(31,31,92,0.3));border:1px solid rgba(100,130,220,0.35);">
+            <svg class="w-6 h-6" fill="none" stroke="#7090DD" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="text-xs font-heading font-700 tracking-widest uppercase mb-3" style="color:#7090DD;">03 — Trading</div>
+          <h3 class="text-xl font-heading font-800 text-cbp-light mb-3" style="line-height:1.2;">Trading & Zona Libre de Colón</h3>
+          <p class="text-sm text-cbp-gray font-body mb-6" style="line-height:1.75;">
+            Operamos activamente en la Zona Libre de Colón, el mayor hub de reexportación de Latinoamérica, con acceso privilegiado a redes de distribución regionales.
+          </p>
+          <ul class="space-y-2 mb-8">
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#7090DD;"></span>Operaciones en Zona Libre de Colón
+            </li>
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#7090DD;"></span>Distribución regional (LATAM & Caribe)
+            </li>
+            <li class="flex items-center gap-2 text-xs text-cbp-gray font-body">
+              <span class="w-1 h-1 rounded-full flex-shrink-0" style="background:#7090DD;"></span>Almacenamiento y logística in-situ
+            </li>
+          </ul>
+          <a href="#contacto" style="font-family:'Raleway',sans-serif;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8rem;background:linear-gradient(135deg,#5070BB,#3050A0);color:#fff;border-radius:4px;padding:10px 20px;display:inline-block;box-shadow:0 4px 20px rgba(80,112,187,0.25);transition:transform 0.2s ease;"
+             onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Consultar →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     GUYANA SECTION
+════════════════════════════════════════════════ -->
+<section class="py-24 relative overflow-hidden" style="background:#0F2010;">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background:radial-gradient(ellipse 80% 60% at 0% 50%,rgba(77,196,35,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 100% 100%,rgba(200,168,75,0.05) 0%,transparent 60%);"></div>
+
+  <!-- Geometric accent -->
+  <div class="absolute right-0 top-0 w-72 h-72 opacity-5"
+       style="background:linear-gradient(135deg,#4DC423,transparent);clip-path:polygon(100% 0,0 0,100% 100%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Left: Copy -->
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full"
+           style="background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.3);">
+        <span class="text-xs font-heading font-700 tracking-widest text-cbp-gold uppercase">Mercado Emergente</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-900 mb-6" style="letter-spacing:-0.02em;line-height:1.1;">
+        La oportunidad<br/>en <span class="text-gold-grad">Guyana</span>
+      </h2>
+      <p class="text-cbp-gray font-body mb-6" style="line-height:1.75;">
+        Guyana es el país de mayor crecimiento económico del mundo. Con el boom petrolero y una clase media en expansión, representa una ventana de oportunidad única para empresas que actúen ahora.
+      </p>
+      <p class="text-cbp-gray font-body mb-8" style="line-height:1.75;">
+        CrossBorder Partners tiene presencia local establecida y relaciones con actores clave del sector público y privado guyanese — facilitando tu entrada al mercado con ventaja real.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        <div class="p-4 rounded-xl" style="background:rgba(200,168,75,0.08);border:1px solid rgba(200,168,75,0.2);">
+          <div class="text-2xl font-heading font-900 text-gold-grad mb-1" style="font-family:'Raleway',sans-serif;">62%</div>
+          <div class="text-xs text-cbp-gray font-body leading-snug">Crecimiento PIB 2023</div>
+        </div>
+        <div class="p-4 rounded-xl" style="background:rgba(200,168,75,0.08);border:1px solid rgba(200,168,75,0.2);">
+          <div class="text-2xl font-heading font-900 text-gold-grad mb-1" style="font-family:'Raleway',sans-serif;">#1</div>
+          <div class="text-xs text-cbp-gray font-body leading-snug">Economía de mayor crecimiento mundial</div>
+        </div>
+      </div>
+
+      <a href="#contacto" class="btn-primary">Explorar oportunidades en Guyana</a>
+    </div>
+
+    <!-- Right: Map visual -->
+    <div class="relative reveal" style="transition-delay:0.15s;">
+      <div class="relative rounded-2xl overflow-hidden"
+           style="box-shadow:0 32px 80px rgba(0,0,0,0.6);">
+        <img src="https://placehold.co/540x400/0A1A0A/4DC423?text=Guyana+Market" alt="Mercado de Guyana"
+             class="w-full object-cover" />
+        <div class="absolute inset-0"
+             style="background:linear-gradient(to top,rgba(13,31,13,0.7) 0%,transparent 60%);"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <p class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-gold mb-1">Presencia activa en</p>
+          <p class="text-xl font-heading font-900 text-cbp-light">Georgetown, Guyana</p>
+        </div>
+      </div>
+      <!-- Accent badge -->
+      <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full flex items-center justify-center"
+           style="background:linear-gradient(135deg,#C8A84B,#A08030);box-shadow:0 8px 32px rgba(200,168,75,0.3);">
+        <span class="text-xs font-heading font-900 text-center leading-tight" style="color:#111;">OIL<br/>BOOM</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CROSSBORDER HUB
+════════════════════════════════════════════════ -->
+<section id="hub" class="py-24 relative overflow-hidden" style="background:#111111;">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(31,92,31,0.12) 0%,transparent 60%);"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full"
+           style="background:rgba(77,196,35,0.08);border:1px solid rgba(77,196,35,0.2);">
+        <span class="text-xs font-heading font-700 tracking-widest text-cbp-bright uppercase">Próximamente</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-900 mb-4" style="letter-spacing:-0.02em;">
+        CrossBorder <span class="text-green-grad">Hub</span>
+      </h2>
+      <p class="text-cbp-gray font-body max-w-2xl mx-auto" style="line-height:1.75;">
+        Nuestra plataforma de e-commerce B2B conecta marcas aliadas con compradores internacionales. Catálogo curado, pagos seguros y logística integrada — todo en un solo lugar.
+      </p>
+    </div>
+
+    <!-- Hub preview card -->
+    <div class="reveal max-w-4xl mx-auto">
+      <div class="relative rounded-2xl overflow-hidden"
+           style="background:linear-gradient(145deg,#1A2E1A,#111);border:1px solid rgba(77,196,35,0.25);padding:48px;">
+        <!-- Coming soon overlay -->
+        <div class="absolute inset-0 flex items-center justify-center"
+             style="background:rgba(17,17,17,0.75);backdrop-filter:blur(4px);z-index:2;">
+          <div class="text-center">
+            <div class="text-5xl font-heading font-900 text-green-grad mb-2" style="font-family:'Raleway',sans-serif;">
+              Próximamente
+            </div>
+            <p class="text-cbp-gray font-body mb-6">Regístrate para acceso anticipado</p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="return false;">
+              <input type="email" placeholder="tu@email.com" class="form-input flex-1" />
+              <button class="btn-primary whitespace-nowrap">Notificarme</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Background mockup grid -->
+        <div class="grid grid-cols-3 gap-4 opacity-30">
+          <div class="rounded-xl h-32" style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.2);"></div>
+          <div class="rounded-xl h-32" style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.2);"></div>
+          <div class="rounded-xl h-32" style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.2);"></div>
+          <div class="rounded-xl h-24" style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.2);"></div>
+          <div class="rounded-xl h-24" style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.2);"></div>
+          <div class="rounded-xl h-24" style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.2);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════ -->
+<section id="contacto" class="py-24 relative overflow-hidden contact-bg">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+
+    <!-- Left: Info -->
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full"
+           style="background:rgba(77,196,35,0.08);border:1px solid rgba(77,196,35,0.2);">
+        <span class="text-xs font-heading font-700 tracking-widest text-cbp-bright uppercase">Contacto</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-heading font-900 mb-6" style="letter-spacing:-0.02em;line-height:1.1;">
+        Hablemos sobre<br/><span class="text-green-grad">tu expansión</span>
+      </h2>
+      <p class="text-cbp-gray font-body mb-8" style="line-height:1.75;">
+        Agenda una consulta gratuita y descubre cómo CrossBorder Partners puede acelerar tu crecimiento internacional.
+      </p>
+
+      <!-- Contact details -->
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+               style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.25);">
+            <svg class="w-5 h-5 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-cbp-gray font-body mb-0.5">Email</p>
+            <a href="mailto:crossborderpartner@gmail.com" class="text-sm font-heading font-700 text-cbp-light hover:text-cbp-bright transition-colors">crossborderpartner@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+               style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.25);">
+            <svg class="w-5 h-5 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-cbp-gray font-body mb-0.5">Ubicación</p>
+            <p class="text-sm font-heading font-700 text-cbp-light">Panamá · Zona Libre de Colón · Georgetown, Guyana</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+               style="background:rgba(77,196,35,0.1);border:1px solid rgba(77,196,35,0.25);">
+            <svg class="w-5 h-5 text-cbp-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-cbp-gray font-body mb-0.5">Horario</p>
+            <p class="text-sm font-heading font-700 text-cbp-light">Lun – Vie, 8:00am – 6:00pm (EST)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="reveal" style="transition-delay:0.12s;">
+      <form class="space-y-4 p-8 rounded-2xl" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);" onsubmit="handleSubmit(event)">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-heading font-700 text-cbp-gray uppercase tracking-wide mb-2">Nombre</label>
+            <input type="text" placeholder="Juan García" class="form-input" required />
+          </div>
+          <div>
+            <label class="block text-xs font-heading font-700 text-cbp-gray uppercase tracking-wide mb-2">Empresa</label>
+            <input type="text" placeholder="Mi Empresa S.A." class="form-input" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-heading font-700 text-cbp-gray uppercase tracking-wide mb-2">Email</label>
+          <input type="email" placeholder="juan@empresa.com" class="form-input" required />
+        </div>
+        <div>
+          <label class="block text-xs font-heading font-700 text-cbp-gray uppercase tracking-wide mb-2">Servicio de interés</label>
+          <select class="form-input">
+            <option value="" style="background:#1A1A1A;">Seleccionar servicio...</option>
+            <option value="export" style="background:#1A1A1A;">Consultoría de Exportación</option>
+            <option value="import" style="background:#1A1A1A;">Consultoría de Importación</option>
+            <option value="trading" style="background:#1A1A1A;">Trading / Zona Libre de Colón</option>
+            <option value="guyana" style="background:#1A1A1A;">Mercado de Guyana</option>
+            <option value="hub" style="background:#1A1A1A;">CrossBorder Hub</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-heading font-700 text-cbp-gray uppercase tracking-wide mb-2">Mensaje</label>
+          <textarea rows="4" placeholder="Cuéntanos sobre tu negocio y objetivos de expansión..." class="form-input resize-none"></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full text-center">Enviar Consulta</button>
+        <p id="form-success" class="text-xs text-cbp-bright text-center hidden" style="font-family:'Montserrat',sans-serif;">
+          ¡Mensaje enviado! Te contactaremos pronto.
+        </p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer style="background:#0A0A0A;border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <img src="brand_assets/logo_prinicpal_oscuro_trans.png" alt="CrossBorder Partners" class="h-10 w-auto mb-4" />
+        <p class="text-sm text-cbp-gray font-body max-w-xs" style="line-height:1.75;">
+          Conectamos empresas con los mercados globales. Especialistas en exportación, importación y trading internacional.
+        </p>
+        <div class="flex gap-3 mt-5">
+          <!-- LinkedIn -->
+          <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
+             style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"
+             onmouseover="this.style.borderColor='rgba(77,196,35,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">
+            <svg class="w-4 h-4 text-cbp-gray" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
+             style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"
+             onmouseover="this.style.borderColor='rgba(77,196,35,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">
+            <svg class="w-4 h-4 text-cbp-gray" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <p class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-bright mb-4">Servicios</p>
+        <ul class="space-y-2">
+          <li><a href="#servicios" class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">Consultoría de Exportación</a></li>
+          <li><a href="#servicios" class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">Consultoría de Importación</a></li>
+          <li><a href="#servicios" class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">Trading & Zona Libre</a></li>
+          <li><a href="#hub"       class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">CrossBorder Hub</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <p class="text-xs font-heading font-700 tracking-widest uppercase text-cbp-bright mb-4">Empresa</p>
+        <ul class="space-y-2">
+          <li><a href="#nosotros" class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">Quiénes Somos</a></li>
+          <li><a href="#contacto" class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">Contacto</a></li>
+          <li><a href="#contacto" class="text-sm text-cbp-gray hover:text-cbp-light transition-colors font-body">crossborderpartner@gmail.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+         style="border-top:1px solid rgba(255,255,255,0.06);">
+      <p class="text-xs text-cbp-gray font-body">© 2024 CrossBorder Partners. Todos los derechos reservados.</p>
+      <p class="text-xs text-cbp-gray font-body">Panamá · Zona Libre de Colón · Georgetown, Guyana</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════ -->
+<script>
+  // Scroll reveal — also force-reveal everything after 800ms for screenshot/print
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+  setTimeout(() => revealEls.forEach(el => el.classList.add('visible')), 800);
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,10,10,0.97)';
+      nav.style.borderBottom = '1px solid rgba(77,196,35,0.1)';
+    } else {
+      nav.style.background = 'rgba(17,17,17,0.85)';
+      nav.style.borderBottom = 'none';
+    }
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+  }
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+  });
+
+  // Language toggle
+  function setLang(lang, btn) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Form submission
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').classList.remove('hidden');
+    e.target.querySelectorAll('input,textarea,select').forEach(el => el.value = '');
+    setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 5000);
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? '#4DC423' : '';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolHeader from '../components/ToolHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProcessRoute from '../components/react/ProcessRoute.tsx';
+import kaieteur from '../assets/photos/kaieteur.jpg';
+import offshore from '../assets/photos/offshore.jpg';
+import { GUYANA_FACTS, GUYANA_SECTORS, GUYANA_SOURCE, GUYANA_STATS } from '../data/guyana';
+import { GUYANA_ROUTE } from '../data/processes';
+import { FAQ_GUYANA } from '../data/faqs';
+---
+
+<BaseLayout
+  title="Hacer negocios en Guyana desde Colombia — CrossBorder Partners"
+  description="Guyana es la economía que más crece en el mundo. Te ayudamos a entrar con lectura de mercado, requisitos de ingreso y contactos en Georgetown."
+>
+  <ToolHeader
+    crumb="Guyana"
+    parent={null}
+    tag="Mercado emergente · Presencia en Georgetown"
+    title="La oportunidad"
+    light="está en Guyana."
+    intro="Desde 2022 es la economía que más crece en el mundo. Tenemos presencia en Georgetown para que entres al mercado con contactos y no desde cero."
+    meta={['Datos del FMI, 2026', 'Contactos en el sector público y privado']}
+    img={kaieteur}
+    alt="Cataratas de Kaieteur, en el interior de Guyana"
+    size="lg"
+  />
+
+  <!-- Por qué ahora -->
+  <section class="section bg-dark on-dark">
+    <div class="wrap">
+      <div class="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20 items-start">
+        <div class="reveal">
+          <svg viewBox="0 0 500 300" class="h-9 w-auto rounded-[2px]" role="img" aria-label="Bandera de Guyana">
+            <rect width="500" height="300" fill="#009E49"></rect>
+            <path d="M0 0L500 150L0 300Z" fill="#fff"></path>
+            <path d="M0 13L474 150L0 287Z" fill="#FCD116"></path>
+            <path d="M0 0L250 150L0 300Z" fill="#000"></path>
+            <path d="M0 17L222 150L0 283Z" fill="#CE1126"></path>
+          </svg>
+          <h2 class="h2 mt-8 max-w-[16ch]">Por qué Guyana, y por qué ahora.</h2>
+          <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-white/75">
+            El petróleo convirtió a Guyana en la economía de mayor crecimiento del mundo. Pero el dato que más importa para quien vende es otro:
+            la economía no petrolera también crece a doble dígito, con inversión en infraestructura y una clase media que consume más.
+          </p>
+          <p class="mt-4 max-w-xl text-white/60">
+            Es un mercado pequeño, de habla inglesa y con buena parte de su consumo abastecido por importaciones. Quien llega primero con
+            producto, precio y contactos se posiciona antes que la competencia.
+          </p>
+        </div>
+        <dl class="border-t border-white/20 reveal" style="transition-delay:0.06s">
+          {
+            GUYANA_FACTS.map((f) => (
+              <div class="grid grid-cols-[9rem_minmax(0,1fr)] gap-4 border-b border-white/15 py-4">
+                <dt class="text-[0.84rem] text-white/55">{f.label}</dt>
+                <dd class="font-medium text-white">{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <dl class="mt-16 grid sm:grid-cols-3 gap-x-10">
+        {
+          GUYANA_STATS.map((s) => (
+            <div class="border-t border-white/20 pt-6 pb-8 reveal">
+              <dt class="sr-only">{s.label}</dt>
+              <dd>
+                <span class="block font-heading font-extrabold text-5xl lg:text-6xl leading-none tracking-tight text-cbp-bright num">{s.value}</span>
+                <span class="block mt-3 text-[0.92rem] leading-snug text-white/70">{s.label}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="text-[0.74rem] text-white/45">{GUYANA_SOURCE}</p>
+    </div>
+  </section>
+
+  <!-- Sectores -->
+  <section class="section bg-white">
+    <div class="wrap grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-20 items-center">
+      <div>
+        <SectionHead
+          split={false}
+          kicker="Dónde buscamos oportunidad"
+          title="Sectores que crecen con la inversión."
+          lead="Los validamos producto por producto: demanda, competencia, precio y requisitos de ingreso."
+          class="!mb-10"
+        />
+        <ul class="grid sm:grid-cols-2 gap-x-8 border-t border-cbp-ink">
+          {
+            GUYANA_SECTORS.map((s) => (
+              <li class="group border-b border-cbp-line py-5 transition-colors duration-200 hover:bg-cbp-paper sm:px-2">
+                <p class="font-heading font-bold text-[1.1rem] tracking-tight text-cbp-ink transition-colors duration-200 group-hover:text-cbp-green-dark">{s.title}</p>
+                <p class="mt-1.5 text-[0.9rem] leading-snug text-cbp-muted">{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure class="reveal">
+        <div class="photo aspect-[4/5]">
+          <Image src={offshore} alt="Plataforma petrolera en alta mar" widths={[560, 840, 1120]} sizes="(min-width:1024px) 560px, 100vw" quality={70} />
+        </div>
+        <figcaption class="mt-3 text-[0.8rem] text-cbp-subtle">El petróleo offshore impulsa la inversión; el resto de la economía también crece.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section bg-cbp-paper">
+    <div class="wrap">
+      <SectionHead
+        kicker="Cómo te ayudamos"
+        title="De la primera lectura al primer envío."
+        lead="Cuatro etapas para entrar a Guyana con información, requisitos claros y contactos."
+      />
+      <ProcessRoute client:visible tracks={GUYANA_ROUTE} />
+    </div>
+  </section>
+
+  <Faq items={FAQ_GUYANA} />
+
+  <CtaBand
+    title="¿Quieres explorar Guyana para tu producto?"
+    text="Cuéntanos qué vendes y te decimos si vemos espacio en el mercado guyanés y cuál sería el primer paso."
+    waMessage="Hola, CrossBorder Partners. Me interesa explorar oportunidades de negocio en Guyana. ¿Podemos hablar?"
+    primary={{ label: 'Hablemos de Guyana', href: '/contacto' }}
+  />
+</BaseLayout>

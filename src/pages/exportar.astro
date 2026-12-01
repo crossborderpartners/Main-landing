@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolHeader from '../components/ToolHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCompare from '../components/ServiceCompare.astro';
+import ToolPromo from '../components/ToolPromo.astro';
+import ReportSample from '../components/ReportSample.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProcessRoute from '../components/react/ProcessRoute.tsx';
+import coffeeFarmer from '../assets/photos/coffee-farmer.jpg';
+import coffeeHands from '../assets/photos/coffee-hands.jpg';
+import { EXPORT_ROUTE } from '../data/processes';
+import { FAQ_EXPORT } from '../data/faqs';
+import { PAGES, TOOLS } from '../data/site';
+---
+
+<BaseLayout
+  title="Exportar desde Colombia: diagnóstico, acompañamiento y exportación integral — CrossBorder Partners"
+  description="Te acompañamos a exportar desde Colombia: diagnóstico del producto, clasificación arancelaria, requisitos, logística y despacho. Tres servicios según cuánto quieras delegar."
+>
+  <ToolHeader
+    crumb="Exportar"
+    parent={{ href: PAGES.servicios.href, label: 'Servicios' }}
+    tag="Servicios 01 · 02 · 03"
+    title="Exporta con un plan,"
+    light="no a ciegas."
+    intro="Desde saber si tu producto está listo hasta el primer despacho. Tú eliges cuánto delegar: un diagnóstico, acompañamiento paso a paso o la operación completa."
+    meta={['3 servicios', 'Pre-diagnóstico gratuito', 'Informe de muestra descargable']}
+    img={coffeeFarmer}
+    alt="Caficultora recolectando café en una finca colombiana"
+    size="lg"
+  />
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <SectionHead
+        kicker="Ruta de exportación"
+        title="Los 8 pasos de una exportación desde Colombia."
+        lead="Elige cada paso para ver qué implica, qué documentos pide y con cuál de nuestros servicios te acompañamos."
+      />
+      <ProcessRoute client:visible tracks={EXPORT_ROUTE} />
+    </div>
+  </section>
+
+  <section class="section bg-cbp-paper">
+    <div class="wrap">
+      <SectionHead
+        kicker="Elige cuánto delegar"
+        title="Tres formas de exportar con nosotros."
+        lead="Del diagnóstico de 5 días a encargarnos de toda la operación. Cada servicio tiene alcance, plazo y precio definidos."
+      />
+      <ServiceCompare ids={['01', '02', '03']} />
+    </div>
+  </section>
+
+  <ToolPromo
+    kicker="Herramienta gratuita"
+    title="¿No sabes por dónde empezar? Haz el pre-diagnóstico."
+    text="Ocho preguntas sobre producto, cumplimiento, mercado y operación. Al final recibes un semáforo general, uno por área y la lista de qué revisar primero."
+    meta={['8 preguntas', '3 minutos', 'Sin registro']}
+    cta={{ label: 'Hacer el pre-diagnóstico', href: TOOLS.export.href }}
+    img={coffeeHands}
+    alt="Manos recolectando café maduro"
+  />
+
+  <ReportSample />
+
+  <Faq items={FAQ_EXPORT} bg="bg-cbp-paper" />
+
+  <CtaBand
+    title="¿Listo para tu primera exportación?"
+    waMessage="Hola, CrossBorder Partners. Quiero exportar y me gustaría hablar sobre mi producto."
+  />
+</BaseLayout>

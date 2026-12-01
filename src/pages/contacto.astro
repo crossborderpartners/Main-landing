@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/Contact.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import { FAQ_CONTACT } from '../data/faqs';
+
+const next = [
+  { title: 'Te escribimos', text: 'Respondemos en horario laboral al correo o WhatsApp que dejes, para coordinar la llamada.' },
+  { title: 'Conversamos', text: 'Hablamos de tu producto, tu destino y tus tiempos. La primera conversación no tiene costo.' },
+  { title: 'Te proponemos', text: 'Te recomendamos el servicio que encaja, con alcance, plazo y precio claros.' },
+];
+---
+
+<BaseLayout
+  title="Contacto — CrossBorder Partners"
+  description="Agenda una conversación inicial sin costo con CrossBorder Partners: exportación, importación, Zona Libre de Colón, comercialización en Panamá y Guyana."
+>
+  <Contact page />
+
+  <section class="section bg-cbp-paper">
+    <div class="wrap">
+      <SectionHead kicker="Después de enviar" title="Qué pasa después." split={false} />
+      <ol class="grid md:grid-cols-3 gap-x-8">
+        {
+          next.map((n, i) => (
+            <li class="border-t-2 border-cbp-ink pt-5 pb-10 reveal" style={`transition-delay:${i * 0.05}s`}>
+              <span class="text-[0.85rem] font-semibold text-cbp-green-dark num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-2 font-heading font-extrabold text-[1.5rem] tracking-tight text-cbp-ink">{n.title}</h3>
+              <p class="mt-2 text-[0.94rem] leading-relaxed text-cbp-muted">{n.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={FAQ_CONTACT} />
+</BaseLayout>

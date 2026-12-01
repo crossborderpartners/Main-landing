@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolHeader from '../components/ToolHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceBand from '../components/ServiceBand.astro';
+import Faq from '../components/Faq.astro';
+import OtherTools from '../components/OtherTools.astro';
+import ProcessRoute from '../components/react/ProcessRoute.tsx';
+import ZlcTest from '../components/react/ZlcTest.tsx';
+import CountUp from '../components/react/CountUp.tsx';
+import panamaCanal from '../assets/photos/panama-canal.jpg';
+import aerialShip from '../assets/photos/aerial-ship.jpg';
+import { ZLC_FIGURES, ZLC_SOURCES } from '../data/zlc';
+import { ZLC_FLOW } from '../data/processes';
+import { FAQ_ZLC } from '../data/faqs';
+import { PAGES } from '../data/site';
+---
+
+<BaseLayout
+  title="Zona Libre de Colón: trading y reexportación desde Panamá — CrossBorder Partners"
+  description="Compra, almacena y redistribuye desde la Zona Libre de Colón. Cómo funciona, cifras clave y un test gratis de 4 preguntas para saber si le conviene a tu negocio."
+>
+  <ToolHeader
+    crumb="Zona Libre de Colón"
+    parent={{ href: PAGES.servicios.href, label: 'Servicios' }}
+    tag="Servicio 07 · Trading y Zona Libre de Colón"
+    title="Compra, almacena y redistribuye"
+    light="desde Panamá."
+    intro="La Zona Libre de Colón es el mayor centro de reexportación de las Américas. Te ayudamos a saber si te conviene y a operar desde allí."
+    meta={['Test gratuito de 4 preguntas', 'Cifras clave', 'Operación directa en la ZLC']}
+    img={panamaCanal}
+    alt="Buque portacontenedores guiado por un remolcador en el Canal de Panamá"
+    size="lg"
+  />
+
+  <!-- Cifras animadas -->
+  <section class="section bg-dark on-dark overflow-hidden">
+    <div class="wrap">
+      <SectionHead
+        dark
+        kicker="La Zona Libre en cifras"
+        title="El mayor hub de reexportación de las Américas."
+        lead="Desde Colón se compra, almacena y redistribuye mercancía hacia Latinoamérica y el Caribe sin pagar impuestos de importación mientras está dentro de la zona."
+      />
+      <CountUp client:visible figures={ZLC_FIGURES} />
+      <p class="mt-4 text-[0.74rem] text-white/40">{ZLC_SOURCES}</p>
+      <div class="photo photo-soft mt-12 aspect-[21/8]">
+        <Image src={aerialShip} alt="Vista aérea de un buque portacontenedores" widths={[800, 1200, 1600]} sizes="(min-width:1240px) 1160px, 100vw" quality={68} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <SectionHead
+        kicker="Cómo funciona"
+        title="Así se mueve tu mercancía por la Zona Libre."
+        lead="Cinco etapas, de la compra al cliente final. Elige cada una para ver qué pasa y qué conviene revisar."
+      />
+      <ProcessRoute client:visible tracks={ZLC_FLOW} />
+    </div>
+  </section>
+
+  <section id="test" class="section bg-cbp-paper scroll-mt-20">
+    <div class="wrap">
+      <SectionHead
+        kicker="Herramienta gratuita"
+        title="¿Te conviene la Zona Libre de Colón?"
+        lead="Es una gran ventaja para unos negocios y un costo extra para otros. Cuatro preguntas para saber en qué grupo está el tuyo."
+      />
+      <ZlcTest client:visible />
+    </div>
+  </section>
+
+  <ServiceBand
+    serviceId="07"
+    kicker="Operar desde Colón"
+    title="Te acompañamos dentro"
+    light="de la Zona Libre."
+    text="Comparamos operar desde Colón frente a importar directo, conseguimos proveedores dentro de la zona y coordinamos almacenaje, reexportación y distribución a Colombia, Centroamérica y el Caribe."
+  />
+  <Faq items={FAQ_ZLC} />
+  <OtherTools current="zlc" />
+</BaseLayout>

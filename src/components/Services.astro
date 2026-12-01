@@ -1,0 +1,22 @@
+---
+import ServiceFinder from './react/ServiceFinder.tsx';
+
+interface Props {
+  id?: string;
+  bg?: string;
+}
+const { id = 'servicios', bg = 'bg-white' } = Astro.props;
+---
+
+<section id={id} class:list={["section scroll-mt-20", bg]}>
+  <div class="wrap">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-16 items-end mb-12 lg:mb-14 reveal">
+      <h2 class="h2 max-w-[18ch]">¿Qué servicio necesitas?</h2>
+      <p class="lead max-w-md">
+        Elige tu situación y te decimos cuál de nuestros 7 servicios encaja, qué incluye, cuánto tarda y desde cuánto cuesta.
+      </p>
+    </div>
+
+    <ServiceFinder client:visible />
+  </div>
+</section>

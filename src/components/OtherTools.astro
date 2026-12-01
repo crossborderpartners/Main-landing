@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { TOOLS } from '../data/site';
+
+interface Props {
+  current: keyof typeof TOOLS;
+}
+const { current } = Astro.props;
+const items = (Object.keys(TOOLS) as (keyof typeof TOOLS)[]).filter((k) => k !== current);
+---
+
+<section class="section-tight bg-white">
+  <div class="wrap">
+    <h2 class="font-heading font-extrabold text-[1.5rem] tracking-tight text-cbp-ink mb-6">Otras herramientas gratuitas</h2>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-5 gap-x-6 border-t border-cbp-ink">
+      {
+        items.map((k) => (
+          <li class="border-b border-cbp-line lg:border-b-0">
+            <a href={TOOLS[k].href} class="card-link group flex h-full flex-col gap-2 py-5 lg:pr-2">
+              <span class="card-title font-heading font-bold leading-snug text-cbp-ink">{TOOLS[k].title}</span>
+              <span class="text-[0.84rem] leading-snug text-cbp-subtle">{TOOLS[k].short}</span>
+              <Icon name="arrowRight" class="mt-auto pt-1 w-5 h-5 text-cbp-green-dark transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

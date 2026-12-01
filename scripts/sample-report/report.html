@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Diagnóstico Exportador — Informe de muestra · CrossBorder Partners</title>
+<style>
+  @font-face { font-family: 'Raleway'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 100 900; src: url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2'); }
+  @page { size: A4; margin: 0; }
+  :root { --ink:#101210; --muted:#545954; --subtle:#6A6F6A; --line:#E1E1DA; --paper:#F6F6F2; --green:#2BB04A; --green-dark:#1B7A33; --green-soft:#E7F5EB; --gold:#C9A635; --gold-soft:#F6EFD7; --amber:#D9A21B; --red:#D24A3F; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-numeric: lining-nums; }
+  html, body { font-family: 'Montserrat', sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  h1, h2, h3 { font-family: 'Raleway', sans-serif; letter-spacing: -0.03em; line-height: 1.05; }
+  .light { font-weight: inherit; color: inherit; }
+  .eyebrow { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 7.5pt; letter-spacing: 0.04em; text-transform: none; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6mm; border-bottom: 1px solid var(--ink); }
+  .top img { height: 9mm; }
+  .top .meta { font-family: 'Raleway'; font-weight: 700; font-size: 7pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--subtle); display: flex; gap: 4mm; align-items: center; }
+  .top .meta i { width: 5px; height: 5px; border-radius: 99px; background: var(--gold); display: inline-block; }
+  .foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 6.8pt; color: var(--subtle); letter-spacing: 0.04em; }
+  .sample { display: inline-flex; align-items: center; gap: 2mm; background: var(--gold-soft); color: #7A6213; font-family: 'Raleway'; font-weight: 800; font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; padding: 1.4mm 3mm; border-radius: 1mm; }
+  .label { display: flex; align-items: center; gap: 3.5mm; margin: 9mm 0 5mm; }
+  .label b { width: 7mm; height: 7mm; border-radius: 99px; background: var(--green); color: #fff; display: grid; place-items: center; font-family: 'Raleway'; font-weight: 800; font-size: 8pt; }
+  .label span { font-family: 'Raleway'; font-weight: 700; font-size: 8pt; letter-spacing: 0.24em; text-transform: uppercase; }
+  .label hr { flex: 1; border: 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26pt; font-weight: 800; margin-bottom: 4mm; }
+  p.lead { color: var(--muted); font-size: 10pt; max-width: 150mm; }
+  .dot { width: 3.2mm; height: 3.2mm; min-width: 3.2mm; border-radius: 99px; display: inline-block; vertical-align: -0.3mm; margin-left: 1mm; flex-shrink: 0; }
+  .g { background: var(--green); } .a { background: var(--amber); } .r { background: var(--red); }
+  table { width: 100%; border-collapse: collapse; margin-top: 5mm; }
+  th { text-align: left; font-family: 'Raleway'; font-weight: 700; font-size: 6.8pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--subtle); padding: 2.6mm 3mm; border-bottom: 1px solid var(--ink); }
+  td { padding: 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.c { text-align: center; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-family: 'Raleway'; font-weight: 800; border-bottom: 1px solid var(--ink); background: var(--paper); }
+  .box { border: 1px solid var(--line); border-radius: 2.5mm; padding: 5mm; }
+  .box.soft { background: var(--paper); border-color: transparent; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .k { font-family: 'Raleway'; font-weight: 800; font-size: 15pt; letter-spacing: -0.02em; }
+  .note { font-size: 7.6pt; color: var(--subtle); margin-top: 3mm; }
+  ul.clean { list-style: none; } ul.clean li { padding-left: 5mm; position: relative; margin: 1.6mm 0; } ul.clean li::before { content: ''; position: absolute; left: 0; top: 2.1mm; width: 2mm; height: 2mm; border-radius: 99px; background: var(--green); }
+
+  /* Portada */
+  .cover { padding: 0; }
+  .cover-top { background: #0A0C0A; color: #fff; padding: 18mm 18mm 16mm; position: relative; overflow: hidden; height: 158mm; display: flex; flex-direction: column; }
+  .cover-top::before { content: none; }
+  .cover-top > * { position: relative; }
+  .cover-logo { background: #fff; border-radius: 2mm; padding: 3mm 4mm; display: inline-flex; }
+  .cover-logo img { height: 9mm; }
+  .cover h1 { font-size: 46pt; font-weight: 800; margin-top: auto; }
+  .cover h1 .light { color: inherit; }
+  .cover-sub { color: rgba(255,255,255,0.72); font-size: 11pt; margin-top: 5mm; max-width: 140mm; }
+  .cover-body { padding: 12mm 18mm 16mm; flex: 1; display: flex; flex-direction: column; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .facts div { padding: 4mm 4mm 4mm 0; }
+  .facts div + div { padding-left: 4mm; border-left: 1px solid var(--line); }
+  .facts dt { font-family: 'Raleway'; font-weight: 700; font-size: 6.6pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--subtle); }
+  .facts dd { font-family: 'Raleway'; font-weight: 700; font-size: 10pt; margin-top: 1mm; }
+  .verdict { margin-top: 8mm; display: grid; grid-template-columns: 52mm 1fr; gap: 6mm; align-items: stretch; }
+  .traffic { background: #0A0C0A; border-radius: 3mm; padding: 6mm; display: flex; flex-direction: column; gap: 3mm; align-items: center; justify-content: center; }
+  .traffic span { width: 13mm; height: 13mm; border-radius: 99px; background: #262A26; }
+  .traffic span.on { background: var(--amber); }
+  .index { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 7mm; margin-bottom: 6mm; }
+  .index > div { border: 1px solid var(--line); border-radius: 2mm; padding: 4mm; display: flex; gap: 3mm; align-items: flex-start; }
+  .index b { font-family: 'Raleway'; font-weight: 800; color: var(--green-dark); font-size: 11pt; }
+
+  .bar { height: 7mm; display: flex; border-radius: 1.5mm; overflow: hidden; margin-top: 5mm; }
+  .bar span { display: grid; place-items: center; color: #fff; font-family: 'Raleway'; font-weight: 700; font-size: 6.6pt; }
+  .plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
+  .plan .box h3 { font-size: 13pt; margin-bottom: 2mm; }
+  .cta { margin-top: 7mm; background: #0A0C0A; color: #fff; border-radius: 3mm; padding: 7mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; }
+  .cta h3 { font-size: 15pt; }
+  .cta p { color: rgba(255,255,255,0.7); font-size: 8.6pt; margin-top: 1.5mm; }
+  .cta .price { text-align: right; font-family: 'Raleway'; font-weight: 800; font-size: 13pt; color: #4FD063; white-space: nowrap; }
+  .cta .price small { display: block; color: rgba(255,255,255,0.6); font-weight: 600; font-size: 7.4pt; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+
+<!-- ═════════ PORTADA ═════════ -->
+<section class="page cover">
+  <div class="cover-top">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <span class="cover-logo"><img src="logo.png" alt="CrossBorder Partners" /></span>
+      <span class="sample">Documento de muestra</span>
+    </div>
+    <p class="eyebrow" style="color:#4FD063;margin-top:auto;margin-bottom:5mm;padding-top:14mm">Servicio 01 · Informe final</p>
+    <h1 style="margin-top:0">Diagnóstico<br /><span class="light">Exportador.</span></h1>
+    <p class="cover-sub">Así se ve el informe que entregamos al cerrar el Diagnóstico Exportador: cuatro partes, un semáforo por área y un plan de acción con fechas.</p>
+  </div>
+  <div class="cover-body">
+    <dl class="facts">
+      <div><dt>Empresa</dt><dd>Frutos Demo S.A.S.*</dd></div>
+      <div><dt>Producto</dt><dd>Pulpa de maracuyá congelada</dd></div>
+      <div><dt>Mercado evaluado</dt><dd>Panamá</dd></div>
+      <div><dt>Plazo de entrega</dt><dd>5 días hábiles</dd></div>
+    </dl>
+
+    <div class="verdict">
+      <div class="traffic"><span></span><span class="on"></span><span></span></div>
+      <div class="box soft">
+        <p class="eyebrow" style="color:var(--green-dark)">Resultado general</p>
+        <h2 style="font-size:20pt;margin:3mm 0 2mm">Exportable, <span class="light">con 3 brechas por cerrar.</span></h2>
+        <p style="color:var(--muted)">El producto tiene demanda y un precio competitivo en el mercado evaluado. Antes del primer despacho hay que resolver el permiso sanitario en destino, ajustar la etiqueta y tramitar el certificado de origen.</p>
+      </div>
+    </div>
+
+    <div class="index">
+      <div><b>1</b><div><strong style="font-family:Raleway">Viabilidad</strong> <span class="dot g"></span><br /><span style="color:var(--subtle);font-size:8.2pt">Partida arancelaria, mercado y logística</span></div></div>
+      <div><b>2</b><div><strong style="font-family:Raleway">Cumplimiento</strong> <span class="dot a"></span><br /><span style="color:var(--subtle);font-size:8.2pt">Registros, empaque, etiquetado y documentos</span></div></div>
+      <div><b>3</b><div><strong style="font-family:Raleway">Costos</strong> <span class="dot g"></span><br /><span style="color:var(--subtle);font-size:8.2pt">Precio EXW, FOB y CIF por kilo</span></div></div>
+      <div><b>4</b><div><strong style="font-family:Raleway">Conclusiones</strong> <span class="dot a"></span><br /><span style="color:var(--subtle);font-size:8.2pt">Semáforo final y plan a 30, 60 y 90 días</span></div></div>
+    </div>
+
+    <div class="foot">
+      <span>* Empresa ficticia. Todas las cifras de este documento son ilustrativas y no constituyen asesoría para un caso real.</span>
+      <span>1 / 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 1. VIABILIDAD ═════════ -->
+<section class="page">
+  <div class="top"><img src="logo.png" alt="" /><span class="meta">Diagnóstico Exportador <i></i> Muestra</span></div>
+  <div class="label"><b>1</b><span>Viabilidad</span><hr /></div>
+  <h2>¿Se puede vender <span class="light">y dónde?</span></h2>
+  <p class="lead">Confirmamos qué es el producto para la aduana, si el mercado lo compra y si la empresa puede atenderlo.</p>
+
+  <div class="grid2" style="margin-top:7mm">
+    <div class="box">
+      <p class="eyebrow" style="color:var(--subtle)">Clasificación arancelaria</p>
+      <p class="k" style="margin-top:2mm">0811.90 <span style="font-weight:300;color:var(--subtle)">· ilustrativa</span></p>
+      <p style="color:var(--muted);margin-top:1.5mm">Frutas sin cocer o cocidas en agua o vapor, congeladas. La subpartida a 10 dígitos se confirma con la ficha técnica del producto.</p>
+    </div>
+    <div class="box">
+      <p class="eyebrow" style="color:var(--subtle)">Mercado recomendado</p>
+      <p class="k" style="margin-top:2mm">Panamá <span style="font-weight:300;color:var(--subtle)">· HORECA y retail</span></p>
+      <p style="color:var(--muted);margin-top:1.5mm">Tránsito marítimo corto desde la costa caribe colombiana y compradores que ya importan pulpas de la región.</p>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:34%">Criterio</th><th>Hallazgo (ilustrativo)</th><th style="width:16mm" class="c">Estado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Demanda en destino</strong></td><td>Consumo constante en hoteles, restaurantes y cadenas de supermercados.</td><td class="c"><span class="dot g"></span></td></tr>
+      <tr><td><strong>Competencia</strong></td><td>Proveedores de Centroamérica y Ecuador; el diferencial es la variedad y la trazabilidad.</td><td class="c"><span class="dot a"></span></td></tr>
+      <tr><td><strong>Acceso arancelario</strong></td><td>Se verifica el tratamiento arancelario vigente y los acuerdos aplicables.</td><td class="c"><span class="dot g"></span></td></tr>
+      <tr><td><strong>Logística</strong></td><td>Requiere contenedor refrigerado a −18 °C y operador con cadena de frío.</td><td class="c"><span class="dot a"></span></td></tr>
+      <tr><td><strong>Capacidad de la empresa</strong></td><td>Puede despachar 8 toneladas al mes sin afectar a sus clientes actuales.</td><td class="c"><span class="dot g"></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box soft" style="margin-top:7mm;display:flex;gap:4mm;align-items:flex-start">
+    <span class="dot g" style="margin-top:1mm"></span>
+    <p><strong style="font-family:Raleway">Conclusión de viabilidad:</strong> <span style="color:var(--muted)">hay mercado y la empresa tiene capacidad. La competencia exige llegar con ficha técnica, certificaciones y precio CIF claro.</span></p>
+  </div>
+
+  <div class="foot"><span>Frutos Demo S.A.S. · empresa ficticia · cifras ilustrativas</span><span>2 / 5</span></div>
+</section>
+
+<!-- ═════════ 2. CUMPLIMIENTO ═════════ -->
+<section class="page">
+  <div class="top"><img src="logo.png" alt="" /><span class="meta">Diagnóstico Exportador <i></i> Muestra</span></div>
+  <div class="label"><b>2</b><span>Cumplimiento</span><hr /></div>
+  <h2>Lo que exige <span class="light">la frontera.</span></h2>
+  <p class="lead">Cada requisito con su estado, la acción concreta y quién la ejecuta. Lo rojo bloquea el despacho; lo amarillo se resuelve en paralelo.</p>
+
+  <table style="margin-top:7mm">
+    <thead><tr><th style="width:30%">Requisito</th><th style="width:22%">Estado actual</th><th>Acción</th><th style="width:16mm" class="c">Estado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Registro sanitario en Colombia</strong></td><td>Vigente</td><td>Ninguna. Adjuntar al expediente del comprador.</td><td class="c"><span class="dot g"></span></td></tr>
+      <tr><td><strong>Permiso sanitario de ingreso en destino</strong></td><td>Sin iniciar</td><td>Radicar solicitud ante la autoridad sanitaria del país de destino con el importador.</td><td class="c"><span class="dot r"></span></td></tr>
+      <tr><td><strong>Etiquetado</strong></td><td>Etiqueta para Colombia</td><td>Ajustar tabla nutricional, datos del importador y lote según norma del destino.</td><td class="c"><span class="dot a"></span></td></tr>
+      <tr><td><strong>Empaque y cadena de frío</strong></td><td>Cumple</td><td>Validar resistencia de la caja máster en contenedor refrigerado.</td><td class="c"><span class="dot g"></span></td></tr>
+      <tr><td><strong>Certificado de origen</strong></td><td>No tramitado</td><td>Solicitar la declaración juramentada y el certificado para aplicar preferencias.</td><td class="c"><span class="dot a"></span></td></tr>
+      <tr><td><strong>RUT como exportador</strong></td><td>Desactualizado</td><td>Actualizar la responsabilidad de usuario aduanero ante la DIAN.</td><td class="c"><span class="dot a"></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid4" style="margin-top:8mm">
+    <div class="box"><p class="k">6</p><p style="color:var(--subtle);font-size:8pt">requisitos revisados</p></div>
+    <div class="box"><p class="k" style="color:var(--green-dark)">2</p><p style="color:var(--subtle);font-size:8pt">cumplidos</p></div>
+    <div class="box"><p class="k" style="color:#9A7410">3</p><p style="color:var(--subtle);font-size:8pt">por ajustar</p></div>
+    <div class="box"><p class="k" style="color:var(--red)">1</p><p style="color:var(--subtle);font-size:8pt">bloqueante</p></div>
+  </div>
+
+  <div class="foot"><span>Frutos Demo S.A.S. · empresa ficticia · cifras ilustrativas</span><span>3 / 5</span></div>
+</section>
+
+<!-- ═════════ 3. COSTOS ═════════ -->
+<section class="page">
+  <div class="top"><img src="logo.png" alt="" /><span class="meta">Diagnóstico Exportador <i></i> Muestra</span></div>
+  <div class="label"><b>3</b><span>Costos</span><hr /></div>
+  <h2>Cuánto cuesta <span class="light">llegar.</span></h2>
+  <p class="lead">Construimos el precio por kilo desde la planta hasta el puerto de destino para saber si el margen aguanta.</p>
+
+  <table style="margin-top:7mm">
+    <thead><tr><th>Concepto</th><th class="num" style="width:32mm">USD / kg</th><th style="width:34mm">Incoterm</th></tr></thead>
+    <tbody>
+      <tr><td>Costo de producción</td><td class="num">1,60</td><td></td></tr>
+      <tr><td>Empaque de exportación (caja máster y etiqueta)</td><td class="num">0,12</td><td></td></tr>
+      <tr><td>Margen de la empresa</td><td class="num">0,40</td><td></td></tr>
+      <tr class="total"><td>Precio en planta</td><td class="num">2,12</td><td>EXW</td></tr>
+      <tr><td>Transporte refrigerado a puerto</td><td class="num">0,10</td><td></td></tr>
+      <tr><td>Gastos de exportación (agencia, documentos, puerto)</td><td class="num">0,08</td><td></td></tr>
+      <tr class="total"><td>Precio en puerto de origen</td><td class="num">2,30</td><td>FOB</td></tr>
+      <tr><td>Flete marítimo refrigerado y seguro</td><td class="num">0,22</td><td></td></tr>
+      <tr class="total"><td>Precio en puerto de destino</td><td class="num">2,52</td><td>CIF</td></tr>
+    </tbody>
+  </table>
+
+  <div class="bar">
+    <span class="g" style="width:68%;background:#1B7A33">Producción y empaque 68 %</span>
+    <span style="width:16%;background:#2BB04A">Margen 16 %</span>
+    <span style="width:7%;background:#C9A635">Origen</span>
+    <span style="width:9%;background:#101210">Flete</span>
+  </div>
+  <p class="note">Participación de cada bloque en el precio CIF de 2,52 USD/kg (ilustrativo).</p>
+
+  <div class="grid2" style="margin-top:7mm">
+    <div class="box soft"><p class="eyebrow" style="color:var(--subtle)">Precio de referencia en destino</p><p class="k" style="margin-top:2mm">2,80 – 3,20 <span style="font-weight:300;font-size:10pt">USD/kg CIF</span></p></div>
+    <div class="box soft"><p class="eyebrow" style="color:var(--subtle)">Holgura frente al mercado</p><p class="k" style="margin-top:2mm;color:var(--green-dark)">+11 % a +27 % <span class="dot g" style="margin-left:2mm"></span></p></div>
+  </div>
+
+  <div class="foot"><span>Frutos Demo S.A.S. · empresa ficticia · cifras ilustrativas</span><span>4 / 5</span></div>
+</section>
+
+<!-- ═════════ 4. CONCLUSIONES ═════════ -->
+<section class="page">
+  <div class="top"><img src="logo.png" alt="" /><span class="meta">Diagnóstico Exportador <i></i> Muestra</span></div>
+  <div class="label"><b>4</b><span>Conclusiones</span><hr /></div>
+  <h2>Qué hacer <span class="light">y cuándo.</span></h2>
+  <p class="lead">El semáforo final resume las tres partes anteriores. El plan ordena las brechas por impacto: primero lo que bloquea el despacho.</p>
+
+  <table style="margin-top:6mm">
+    <thead><tr><th>Área</th><th>Resumen</th><th style="width:16mm" class="c">Estado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Viabilidad</strong></td><td>Hay demanda y capacidad para 8 t/mes.</td><td class="c"><span class="dot g"></span></td></tr>
+      <tr><td><strong>Cumplimiento</strong></td><td>1 requisito bloqueante y 3 por ajustar.</td><td class="c"><span class="dot a"></span></td></tr>
+      <tr><td><strong>Costos</strong></td><td>Precio CIF por debajo del rango de mercado.</td><td class="c"><span class="dot g"></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="plan">
+    <div class="box"><p class="eyebrow" style="color:var(--green-dark)">Días 1 – 30</p><h3>Desbloquear</h3><ul class="clean"><li>Radicar el permiso sanitario en destino</li><li>Actualizar el RUT como exportador</li></ul></div>
+    <div class="box"><p class="eyebrow" style="color:var(--green-dark)">Días 31 – 60</p><h3>Ajustar</h3><ul class="clean"><li>Nueva etiqueta para el mercado de destino</li><li>Certificado de origen</li><li>Cotizar operador con cadena de frío</li></ul></div>
+    <div class="box"><p class="eyebrow" style="color:var(--green-dark)">Días 61 – 90</p><h3>Vender</h3><ul class="clean"><li>Muestras a 3 compradores calificados</li><li>Primer despacho de prueba</li></ul></div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Este es el informe que recibe tu empresa.</h3>
+      <p>Con tu producto, tu mercado y tus números reales. Escríbenos a crossborderpartner@gmail.com</p>
+    </div>
+    <div class="price">Desde COP 800.000<small>5 días hábiles</small></div>
+  </div>
+
+  <div class="foot"><span>Frutos Demo S.A.S. · empresa ficticia · cifras ilustrativas</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>

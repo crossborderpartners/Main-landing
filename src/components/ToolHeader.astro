@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  crumb: string;
+  tag: string;
+  title: string;
+  /** Final del titular (se escribe a continuación de `title`, mismo tono). */
+  light: string;
+  intro: string;
+  meta: string[];
+  img: ImageMetadata;
+  alt: string;
+  /** Sección padre en la ruta de migas */
+  parent?: { href: string; label: string } | null;
+  /** Altura del encabezado */
+  size?: 'md' | 'lg';
+}
+const { crumb, tag, title, light, intro, meta, img, alt, parent = { href: '/#herramientas', label: 'Herramientas' }, size = 'md' } = Astro.props;
+---
+
+<section class="bg-white pt-[76px]">
+  <div class="p-2 sm:p-3">
+    <div class:list={["relative isolate overflow-hidden rounded-[12px] sm:rounded-[16px] bg-cbp-forest flex flex-col", size === "lg" ? "min-h-[34rem] lg:min-h-[40rem]" : "min-h-[30rem] lg:min-h-[32rem]"]}>
+      <Image
+        src={img}
+        alt={alt}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        quality={70}
+        class="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 -z-10 mix-blend-multiply" style="background:linear-gradient(160deg, rgb(43 176 74 / 0.10), rgb(13 38 20 / 0.42))"></div>
+      <div
+        class="absolute inset-0 -z-10"
+        style="background:linear-gradient(90deg, rgb(0 0 0 / 0.66) 0%, rgb(0 0 0 / 0.38) 50%, rgb(0 0 0 / 0.1) 85%), linear-gradient(to top, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0) 60%)"
+      >
+      </div>
+
+      <div class="wrap flex flex-1 flex-col pt-7 pb-10 sm:pb-14 text-white">
+        <nav aria-label="Ruta">
+          <ol class="flex flex-wrap items-center gap-2 text-[0.8rem] text-white/70">
+            <li><a href="/" class="underline-offset-4 transition-colors hover:text-white hover:underline active:text-white/60">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            {parent && <li><a href={parent.href} class="underline-offset-4 transition-colors hover:text-white hover:underline active:text-white/60">{parent.label}</a></li>}
+            {parent && <li aria-hidden="true">/</li>}
+            <li class="text-white" aria-current="page">{crumb}</li>
+          </ol>
+        </nav>
+
+        <div class="mt-auto pt-16 fade-up">
+          <p class="eyebrow text-cbp-bright mb-4">{tag}</p>
+          <h1 class="font-heading font-extrabold text-[clamp(2.3rem,4.6vw,4rem)] leading-[1.04] tracking-[-0.035em] max-w-[18ch]">{title} {light}</h1>
+          <p class="mt-5 max-w-xl text-[1.02rem] sm:text-[1.08rem] leading-relaxed text-white/85">{intro}</p>
+          {meta.length > 0 && <p class="mt-6 text-[0.86rem] text-white/70">{meta.join(' · ')}</p>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

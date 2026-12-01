@@ -1,0 +1,85 @@
+---
+import '@fontsource-variable/raleway';
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Navbar from '../components/react/Navbar.tsx';
+import Footer from '../components/Footer.astro';
+import logoPrincipal from '../assets/brand/logo-principal-crop.png';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'CrossBorder Partners — Exportación, importación y Zona Libre de Colón',
+  description = 'Consultoría de exportación e importación para empresas colombianas, trading en la Zona Libre de Colón y comercialización en Panamá. Servicios con alcance, plazo y precio claros.',
+} = Astro.props;
+
+// El Navbar es React: le pasamos el logo ya optimizado por Astro.
+const navLogo = await getImage({ src: logoPrincipal, width: 360, format: 'webp' });
+const path = Astro.url.pathname;
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  slogan: SITE.tagline,
+  email: SITE.email,
+  areaServed: ['Colombia', 'Panamá', 'Guyana'],
+  knowsAbout: ['Exportación', 'Importación', 'Zona Libre de Colón', 'Comercio exterior'],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F6F6F2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_CO" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-dark btn-sm">Saltar al contenido</a>
+    <Navbar
+      client:load
+      path={path}
+      logo={{ src: navLogo.src, width: Number(navLogo.attributes.width), height: Number(navLogo.attributes.height) }}
+    />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Scroll reveal: muestra cada `.reveal` al entrar en pantalla.
+      const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    </script>
+  </body>
+</html>

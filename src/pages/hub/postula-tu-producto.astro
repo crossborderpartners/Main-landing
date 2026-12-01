@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolHeader from '../../components/ToolHeader.astro';
+import ServiceBand from '../../components/ServiceBand.astro';
+import OtherTools from '../../components/OtherTools.astro';
+import Icon from '../../components/Icon.astro';
+import ProductApplication from '../../components/react/ProductApplication.tsx';
+import fruitStand from '../../assets/photos/fruit-stand.jpg';
+import { TOOLS } from '../../data/site';
+
+const criteria = [
+  'Registro sanitario vigente o en trámite, si tu producto lo requiere',
+  'Capacidad para despachar de forma constante, no un solo envío',
+  'Precio que sea competitivo puesto en Panamá',
+  'Empaque que resista transporte y almacenamiento',
+];
+---
+
+<BaseLayout
+  title="Postula tu producto para venderlo en Panamá — CrossBorder Hub"
+  description="Formulario para productores colombianos: cuéntanos tu producto, volumen y precio, y CrossBorder Partners lo evalúa para comercializarlo con compradores mayoristas en Panamá."
+>
+  <ToolHeader
+    crumb="Postula tu producto"
+    parent={{ href: '/hub', label: 'CrossBorder Hub' }}
+    tag="CrossBorder Hub · Para productores colombianos"
+    title="Postula tu producto"
+    light="para venderlo en Panamá."
+    intro="Cuéntanos qué produces, cuánto puedes despachar y a qué precio. Evaluamos cada postulación frente a lo que piden los compradores mayoristas en Panamá."
+    meta={['3 pasos', '5 minutos', 'Sin costo']}
+    img={fruitStand}
+    alt="Frutas tropicales colombianas en cajas"
+  />
+
+  <section class="section bg-white">
+    <div class="wrap grid lg:grid-cols-[1fr_20rem] gap-10 lg:gap-14 items-start">
+      <ProductApplication client:load />
+
+      <aside class="lg:sticky lg:top-28 space-y-6">
+        <div>
+          <p class="eyebrow text-cbp-subtle mb-4">Qué buscamos</p>
+          <ul class="space-y-3">
+            {
+              criteria.map((c) => (
+                <li class="flex gap-3 text-[0.9rem] leading-snug text-cbp-ink">
+                  <Icon name="check" class="mt-0.5 w-4 h-4 shrink-0 text-cbp-green-dark" strokeWidth={2.4} />
+                  {c}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-[6px] bg-cbp-paper p-5">
+          <p class="font-heading font-bold text-[0.9rem] text-cbp-ink">¿Aún no sabes si tu producto está listo para exportar?</p>
+          <p class="mt-1.5 text-[0.82rem] leading-snug text-cbp-muted">Haz primero el pre-diagnóstico: 8 preguntas y un semáforo.</p>
+          <a href={TOOLS.export.href} class="link-arrow mt-3 text-[0.86rem]">
+            Ir al pre-diagnóstico
+            <Icon name="arrowRight" class="w-4 h-4" strokeWidth={2.2} />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <ServiceBand
+    serviceId="06"
+    kicker="Si tu producto encaja"
+    title="Lo llevamos a compradores"
+    light="mayoristas en Panamá."
+    text="Revisamos los requisitos de ingreso a Panamá, publicamos tu producto en el catálogo mayorista del Hub y gestionamos los pedidos con los compradores."
+  />
+  <OtherTools current="apply" />
+</BaseLayout>

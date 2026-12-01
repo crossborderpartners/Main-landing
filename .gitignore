@@ -1,0 +1,24 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# local screenshots
+temporary screenshots/
+
+# OS / editor
+.DS_Store
+
+# Claude Code: ajustes locales de cada máquina
+.claude/settings.local.json

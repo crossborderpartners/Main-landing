@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolHeader from '../components/ToolHeader.astro';
+import Services from '../components/Services.astro';
+import ServiceCompare from '../components/ServiceCompare.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import aerialShip from '../assets/photos/aerial-ship.jpg';
+import { PAGES } from '../data/site';
+import type { ServiceId } from '../data/services';
+
+const groups: { title: string; text: string; ids: ServiceId[]; page: { href: string; label: string } }[] = [
+  {
+    title: 'Exportar',
+    text: 'Del diagnóstico de tu producto al primer despacho.',
+    ids: ['01', '02', '03'],
+    page: { href: PAGES.exportar.href, label: 'Ver la ruta de exportación' },
+  },
+  {
+    title: 'Importar',
+    text: 'Costos claros y nacionalización sin sorpresas.',
+    ids: ['04', '05'],
+    page: { href: PAGES.importar.href, label: 'Ver la ruta de importación' },
+  },
+  {
+    title: 'Panamá y la Zona Libre de Colón',
+    text: 'Vender a compradores mayoristas en Panamá u operar desde la Zona Libre.',
+    ids: ['06', '07'],
+    page: { href: PAGES.zlc.href, label: 'Ver cómo funciona la Zona Libre' },
+  },
+];
+---
+
+<BaseLayout
+  title="Servicios de comercio exterior: exportación, importación y Zona Libre de Colón — CrossBorder Partners"
+  description="Los 7 servicios de CrossBorder Partners con alcance, plazo y precio: diagnóstico exportador, acompañamiento, exportación e importación integral, CrossBorder Hub y trading en la Zona Libre de Colón."
+>
+  <ToolHeader
+    crumb="Servicios"
+    parent={null}
+    tag="4 áreas · 7 servicios"
+    title="Servicios con alcance,"
+    light="plazo y precio claros."
+    intro="Exportar, importar, vender en Panamá u operar desde la Zona Libre de Colón. Elige tu situación y te decimos cuál encaja."
+    meta={['Precios publicados cuando están definidos', 'Primera conversación sin costo']}
+    img={aerialShip}
+    alt="Vista aérea de un buque portacontenedores"
+  />
+
+  <Services id="buscador" />
+
+  {
+    groups.map((g, gi) => (
+      <section class:list={['section', gi % 2 === 0 ? 'bg-cbp-paper' : 'bg-white']}>
+        <div class="wrap">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-cbp-ink pb-5 reveal">
+            <div>
+              <h2 class="h2">{g.title}</h2>
+              <p class="mt-2 text-cbp-muted">{g.text}</p>
+            </div>
+            <a href={g.page.href} class="link-arrow">
+              {g.page.label}
+              <Icon name="arrowRight" class="w-4 h-4" strokeWidth={2.2} />
+            </a>
+          </div>
+          <ServiceCompare ids={g.ids} />
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand />
+</BaseLayout>

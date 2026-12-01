@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import logoSimple from '../assets/brand/logo-simple-crop.png';
+import { PAGES, SITE, TOOLS } from '../data/site';
+import { whatsappLink } from '../lib/contact';
+
+const wa = whatsappLink('Hola, CrossBorder Partners.');
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Servicios',
+    links: [PAGES.exportar, PAGES.importar, PAGES.zlc, PAGES.hub, PAGES.servicios].map((p) => ({ href: p.href, label: p.title })),
+  },
+  {
+    title: 'Herramientas',
+    links: [TOOLS.finder, TOOLS.export, TOOLS.import, TOOLS.zlc, TOOLS.apply, TOOLS.hub].map((t) => ({ href: t.href, label: t.title })),
+  },
+  {
+    title: 'Empresa',
+    links: [
+      { href: PAGES.nosotros.href, label: 'Quiénes somos' },
+      { href: PAGES.guyana.href, label: 'Mercado de Guyana' },
+      { href: '/exportar#muestra', label: 'Muestra del informe' },
+      { href: PAGES.contacto.href, label: 'Contacto' },
+    ],
+  },
+];
+
+const contact = [
+  { label: SITE.email, href: `mailto:${SITE.email}` },
+  { label: 'WhatsApp', href: wa, external: true },
+  ...(SITE.socials.linkedin ? [{ label: 'LinkedIn', href: SITE.socials.linkedin, external: true }] : []),
+];
+---
+
+<footer class="bg-cbp-night text-white">
+  <div class="wrap pt-16 lg:pt-20 pb-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_0.75fr] gap-x-10 gap-y-12">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <!-- Isotipo: versión de aplicación mínima del brand book, prevista sobre negro -->
+        <Image src={logoSimple} width={96} alt="CrossBorder Partners" class="h-11 w-auto" />
+        <p class="mt-7 font-heading font-bold text-[1.6rem] leading-[1.15] tracking-tight max-w-[17ch]">{SITE.tagline}.</p>
+        <p class="mt-4 max-w-xs text-[0.9rem] leading-relaxed text-white/60">
+          CrossBorder Partners: exportación, importación, Zona Libre de Colón y comercialización en Panamá.
+        </p>
+        <ul class="mt-6 space-y-1.5 text-[0.9rem]">
+          {
+            contact.map((c) => (
+              <li>
+                <a
+                  href={c.href}
+                  target={c.external ? '_blank' : undefined}
+                  rel={c.external ? 'noopener' : undefined}
+                  class="text-white underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:text-cbp-bright hover:decoration-current active:text-white/70"
+                >
+                  {c.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        columns.map((col) => (
+          <nav aria-label={col.title}>
+            <p class="text-[0.84rem] font-semibold text-white mb-4">{col.title}</p>
+            <ul class="space-y-2.5">
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href} class="text-[0.88rem] text-white/60 decoration-cbp-bright decoration-2 underline-offset-[6px] transition-colors duration-200 hover:text-white hover:underline active:text-cbp-bright">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[0.8rem] text-white/50">
+      <p>© {year} CrossBorder Partners. Todos los derechos reservados.</p>
+      <p>{SITE.locations.join(' · ')}</p>
+    </div>
+  </div>
+</footer>

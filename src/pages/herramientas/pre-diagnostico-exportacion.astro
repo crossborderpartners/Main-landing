@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolHeader from '../../components/ToolHeader.astro';
+import ServiceBand from '../../components/ServiceBand.astro';
+import OtherTools from '../../components/OtherTools.astro';
+import ExportPrecheck from '../../components/react/ExportPrecheck.tsx';
+import coffeeHands from '../../assets/photos/coffee-hands.jpg';
+import { AREA_LABELS } from '../../data/export-check';
+
+const areas = [
+  { name: AREA_LABELS.producto, text: 'Partida arancelaria y precio de exportación.' },
+  { name: AREA_LABELS.cumplimiento, text: 'Normas del destino, INVIMA, ICA y permisos.' },
+  { name: AREA_LABELS.mercado, text: 'Mercado elegido y comprador identificado.' },
+  { name: AREA_LABELS.operacion, text: 'RUT de exportador y volumen disponible.' },
+];
+---
+
+<BaseLayout
+  title="Pre-diagnóstico de exportación gratis — CrossBorder Partners"
+  description="Responde 8 preguntas sobre partida arancelaria, empaque, etiquetado, registro sanitario y comprador, y recibe un semáforo de qué tan lista está tu empresa para exportar."
+>
+  <ToolHeader
+    crumb="Pre-diagnóstico de exportación"
+    tag="Herramienta gratuita · Servicio 01"
+    title="¿Tu producto está listo"
+    light="para exportar?"
+    intro="Ocho preguntas sobre las cuatro áreas que más frenan una primera exportación. Al final recibes un semáforo general, uno por área y la lista de qué revisar primero."
+    meta={['8 preguntas', '3 minutos', 'Sin registro']}
+    img={coffeeHands}
+    alt="Manos recolectando café maduro"
+  />
+
+  <section class="section bg-white">
+    <div class="wrap grid lg:grid-cols-[1fr_20rem] gap-10 lg:gap-14 items-start">
+      <ExportPrecheck client:load />
+
+      <aside class="lg:sticky lg:top-28 space-y-6">
+        <div>
+          <p class="eyebrow text-cbp-subtle mb-4">Qué evalúa</p>
+          <ul class="border-t border-cbp-line">
+            {
+              areas.map((a, i) => (
+                <li class="grid grid-cols-[2rem_1fr] gap-2 py-4 border-b border-cbp-line">
+                  <span class="font-heading font-bold text-cbp-subtle num">{i + 1}</span>
+                  <span>
+                    <span class="block font-heading font-bold text-[0.92rem] text-cbp-ink">{a.name}</span>
+                    <span class="block mt-0.5 text-[0.82rem] leading-snug text-cbp-subtle">{a.text}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-[6px] bg-cbp-paper p-5">
+          <p class="font-heading font-bold text-[0.9rem] text-cbp-ink">Cómo leer el semáforo</p>
+          <ul class="mt-3 space-y-2.5 text-[0.82rem] leading-snug text-cbp-muted">
+            <li class="flex gap-2.5"><span class="light light-green mt-1"></span>Listo para dar el paso: 75 % o más y ningún área en rojo.</li>
+            <li class="flex gap-2.5"><span class="light light-amber mt-1"></span>Avances, con brechas que pueden frenar o encarecer el despacho.</li>
+            <li class="flex gap-2.5"><span class="light light-red mt-1"></span>Menos del 45 %: conviene preparar la empresa antes de exportar.</li>
+          </ul>
+          <p class="mt-4 text-[0.75rem] text-cbp-subtle">Es una orientación, no reemplaza la revisión de un asesor con tu producto real.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <ServiceBand
+    serviceId="01"
+    kicker="El siguiente paso"
+    title="El semáforo te orienta."
+    light="El diagnóstico te da el plan."
+    text="En cinco días hábiles revisamos tu producto real y te entregamos el informe con viabilidad, cumplimiento, costos y conclusiones, más un plan a 30, 60 y 90 días."
+  />
+  <OtherTools current="export" />
+</BaseLayout>

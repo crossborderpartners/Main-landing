@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolHeader from '../../components/ToolHeader.astro';
+import ServiceBand from '../../components/ServiceBand.astro';
+import OtherTools from '../../components/OtherTools.astro';
+import ImportEstimator from '../../components/react/ImportEstimator.tsx';
+import warehouse from '../../assets/photos/warehouse.jpg';
+---
+
+<BaseLayout
+  title="Estimador de costo de importación a Colombia — CrossBorder Partners"
+  description="Calcula gratis el rango de lo que cuesta importar tu mercancía a Colombia: flete, seguro, arancel, IVA y gastos en destino con la TRM del día."
+>
+  <ToolHeader
+    crumb="Costo de importación"
+    tag="Herramienta gratuita · Servicio 04"
+    title="¿Cuánto te cuesta"
+    light="traerlo a Colombia?"
+    intro="Una versión simplificada de la matriz de costos que usamos en la Asesoría Básica. Cambia los datos y el rango se actualiza al instante, con la TRM del día."
+    meta={['Flete, arancel, IVA y gastos', 'TRM del día', 'Sin registro']}
+    img={warehouse}
+    alt="Bodega con cajas listas para despacho"
+  />
+
+  <section class="section bg-cbp-paper">
+    <div class="wrap">
+      <ImportEstimator client:load />
+    </div>
+  </section>
+
+  <ServiceBand
+    serviceId="04"
+    kicker="Del rango a la cifra exacta"
+    title="Antes de pagarle al proveedor,"
+    light="conoce tu costo real."
+    text="Clasificamos tu producto, revisamos requisitos y vistos buenos y armamos la matriz completa: flete, seguro, arancel, IVA, agencia, puerto y transporte a tu bodega."
+  />
+  <OtherTools current="import" />
+</BaseLayout>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolHeader from '../components/ToolHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCompare from '../components/ServiceCompare.astro';
+import ToolPromo from '../components/ToolPromo.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProcessRoute from '../components/react/ProcessRoute.tsx';
+import containersWall from '../assets/photos/containers-wall.jpg';
+import warehouse from '../assets/photos/warehouse.jpg';
+import { IMPORT_ROUTE } from '../data/processes';
+import { FAQ_IMPORT } from '../data/faqs';
+import { PAGES, TOOLS } from '../data/site';
+
+// Lo que se suma al precio del proveedor (orden en que aparece en la matriz de costos).
+const costParts = [
+  { name: 'Precio del proveedor', note: 'Valor de la mercancía (FOB o el Incoterm que negocies).' },
+  { name: 'Flete y seguro', note: 'Transporte internacional y póliza de la carga.' },
+  { name: 'Arancel', note: 'Según la subpartida y el origen; puede bajar con un acuerdo comercial.' },
+  { name: 'IVA', note: '19 % en general; algunos productos tienen 5 % o están excluidos.' },
+  { name: 'Agencia y puerto', note: 'Agencia de aduanas, bodegaje y gastos portuarios.' },
+  { name: 'Transporte nacional', note: 'Del puerto o aeropuerto hasta tu bodega.' },
+];
+---
+
+<BaseLayout
+  title="Importar a Colombia: costos, requisitos y nacionalización — CrossBorder Partners"
+  description="Asesoría para importar a Colombia: clasificación arancelaria, matriz de costos completa, requisitos, transporte y nacionalización. Calcula gratis el rango de tu importación."
+>
+  <ToolHeader
+    crumb="Importar"
+    parent={{ href: PAGES.servicios.href, label: 'Servicios' }}
+    tag="Servicios 04 · 05"
+    title="Importa sabiendo cuánto"
+    light="te cuesta de verdad."
+    intro="Clasificación, costo total puesto en tu bodega y nacionalización sin sorpresas. Tú decides si solo quieres los números o que nos encarguemos de todo."
+    meta={['2 servicios', 'Estimador gratuito', 'TRM del día']}
+    img={containersWall}
+    alt="Contenedores apilados en un puerto"
+    size="lg"
+  />
+
+  <section class="section bg-white">
+    <div class="wrap">
+      <SectionHead
+        kicker="Ruta de importación"
+        title="Los 7 pasos para traer tu mercancía a Colombia."
+        lead="Elige cada paso para ver qué implica, qué documentos pide y con cuál de nuestros servicios te acompañamos."
+      />
+      <ProcessRoute client:visible tracks={IMPORT_ROUTE} />
+    </div>
+  </section>
+
+  <!-- Qué se suma al precio -->
+  <section class="section bg-cbp-night on-dark text-white">
+    <div class="wrap grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-20 items-start">
+      <div class="lg:sticky lg:top-28 reveal">
+        <p class="eyebrow text-cbp-bright mb-3">El error más común</p>
+        <h2 class="h2 max-w-[15ch]">El precio del proveedor no es lo que te cuesta.</h2>
+        <p class="mt-5 max-w-md text-[1.02rem] leading-relaxed text-white/70">
+          Puesto en tu bodega, un producto importado suele costar bastante más que su valor de compra. Por eso calculamos el costo total
+          antes de que pagues al proveedor.
+        </p>
+        <a href={TOOLS.import.href} class="link-arrow mt-7">
+          Calcula el rango de tu importación
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <ol class="border-t border-white/20 reveal" style="transition-delay:0.06s">
+        {
+          costParts.map((c, i) => (
+            <li class="group grid grid-cols-[3rem_1fr] gap-2 border-b border-white/15 py-5 transition-colors duration-200 hover:bg-white/[0.04]">
+              <span class="pl-2 pt-1 text-[0.85rem] font-semibold text-white/45 num transition-colors duration-200 group-hover:text-cbp-bright">
+                {i === 0 ? '' : '+'}
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span>
+                <span class="block font-heading font-bold text-[1.15rem] tracking-tight">{c.name}</span>
+                <span class="mt-1 block text-[0.92rem] leading-snug text-white/65">{c.note}</span>
+              </span>
+            </li>
+          ))
+        }
+        <li class="grid grid-cols-[3rem_1fr] gap-2 py-5">
+          <span class="pl-2 pt-1 text-[0.85rem] font-semibold text-cbp-bright">=</span>
+          <span class="font-heading font-extrabold text-[1.35rem] tracking-tight text-cbp-bright">Costo real puesto en tu bodega</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-cbp-paper">
+    <div class="wrap">
+      <SectionHead
+        kicker="Elige cuánto delegar"
+        title="Dos formas de importar con nosotros."
+        lead="Solo los números y los requisitos para que ejecutes tú, o la operación completa hasta tu bodega."
+      />
+      <ServiceCompare ids={['04', '05']} />
+    </div>
+  </section>
+
+  <ToolPromo
+    kicker="Herramienta gratuita"
+    title="Calcula en 2 minutos cuánto te cuesta importar."
+    text="Escribe el valor de tu mercancía, el origen y el transporte. Te mostramos el rango del costo total con flete, arancel, IVA y gastos, con la TRM del día."
+    meta={['6 datos', '2 minutos', 'Sin registro']}
+    cta={{ label: 'Abrir el estimador', href: TOOLS.import.href }}
+    img={warehouse}
+    alt="Bodega con cajas listas para despacho"
+  />
+
+  <Faq items={FAQ_IMPORT} bg="bg-cbp-paper" />
+
+  <CtaBand
+    title="¿Tienes una importación en mente?"
+    waMessage="Hola, CrossBorder Partners. Quiero importar a Colombia y me gustaría conocer los costos."
+  />
+</BaseLayout>

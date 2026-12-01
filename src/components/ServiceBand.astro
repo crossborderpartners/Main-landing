@@ -1,0 +1,58 @@
+---
+/** Banda oscura con el servicio pago relacionado con cada herramienta. */
+import Icon from './Icon.astro';
+import ServiceActions from './react/ServiceActions.tsx';
+import { serviceById, type ServiceId } from '../data/services';
+import { durationLabel, priceLabel } from '../lib/format';
+
+interface Props {
+  serviceId: ServiceId;
+  kicker: string;
+  title: string;
+  light: string;
+  text: string;
+}
+const { serviceId, kicker, title, light, text } = Astro.props;
+const s = serviceById(serviceId);
+const wa = `Hola, CrossBorder Partners. Me interesa el servicio ${s.id} · ${s.name}. ¿Podemos hablar?`;
+---
+
+<section class="section bg-dark on-dark">
+  <div class="wrap grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-20 items-center">
+    <div>
+      <p class="eyebrow text-cbp-bright mb-4">{kicker}</p>
+      <h2 class="h2 max-w-[18ch]">{title} {light}</h2>
+      <p class="mt-6 max-w-lg text-[1.05rem] leading-relaxed text-white/70">{text}</p>
+      <div class="mt-9">
+        <ServiceActions client:visible serviceId={s.id} waMessage={wa} tone="dark" scheduleLabel="Agendar el servicio" />
+      </div>
+    </div>
+
+    <div class="rounded-[6px] border border-white/15">
+      <div class="p-7 sm:p-8">
+        <p class="text-[0.84rem] font-semibold text-cbp-bright">Servicio {s.id} de 07</p>
+        <p class="mt-2 font-heading font-extrabold text-[1.65rem] leading-tight tracking-tight">{s.name}</p>
+        <ul class="mt-6 space-y-2.5">
+          {
+            s.includes.map((item) => (
+              <li class="flex gap-3 text-[0.92rem] leading-snug text-white/80">
+                <Icon name="check" class="mt-0.5 w-4 h-4 shrink-0 text-cbp-bright" strokeWidth={2.4} />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <dl class="grid grid-cols-2 border-t border-white/15">
+        <div class="px-7 sm:px-8 py-5">
+          <dt class="text-[0.78rem] text-white/55">Duración</dt>
+          <dd class="mt-0.5 font-heading font-bold text-[1.05rem]">{durationLabel(s.duration)}</dd>
+        </div>
+        <div class="px-7 sm:px-8 py-5 border-l border-white/15">
+          <dt class="text-[0.78rem] text-white/55">Precio</dt>
+          <dd class="mt-0.5 font-heading font-bold text-[1.05rem] text-cbp-bright num">{priceLabel(s.priceFrom)}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
