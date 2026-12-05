@@ -16,13 +16,13 @@ const MENUS: Menu[] = [
   {
     id: 'herramientas',
     label: 'Herramientas',
-    items: [TOOLS.finder, TOOLS.export, TOOLS.import, TOOLS.zlc, TOOLS.apply, TOOLS.hub],
+    items: [TOOLS.finder, TOOLS.export, TOOLS.import, TOOLS.zlc, TOOLS.apply],
     footer: { href: '/#herramientas', label: 'Gratuitas y sin registro: ver todas' },
     match: ['/herramientas'],
   },
 ];
 
-const LINKS = [PAGES.guyana, PAGES.nosotros, PAGES.contacto];
+const LINKS = [PAGES.nosotros, PAGES.contacto];
 
 interface Props {
   logo: { src: string; width: number; height: number };
@@ -99,6 +99,9 @@ export default function Navbar({ logo, path }: Props) {
           {MENUS.map((m) => {
             const isOpen = open === m.id;
             const wide = m.items.length > 4;
+            // Con un número impar de ítems, el último ocupa las dos columnas.
+            const odd = m.items.length % 2 === 1;
+            const lastRow = odd ? m.items.length - 1 : m.items.length - 2;
             return (
               <div key={m.id} className="relative" onMouseEnter={() => show(m.id)} onMouseLeave={hideSoon}>
                 <button
@@ -122,7 +125,10 @@ export default function Navbar({ logo, path }: Props) {
                   <div className="surface-float border border-cbp-line overflow-hidden">
                     <ul className="grid grid-cols-2">
                       {m.items.map((t, i) => (
-                        <li key={t.href} className={`border-cbp-line ${i % 2 === 0 ? 'border-r' : ''} ${i < m.items.length - 2 ? 'border-b' : ''}`}>
+                        <li
+                          key={t.href}
+                          className={`border-cbp-line ${odd && i === m.items.length - 1 ? 'col-span-2' : i % 2 === 0 ? 'border-r' : ''} ${i < lastRow ? 'border-b' : ''}`}
+                        >
                           <a
                             href={t.href}
                             tabIndex={isOpen ? 0 : -1}
@@ -162,7 +168,7 @@ export default function Navbar({ logo, path }: Props) {
         </div>
 
         <a href={PAGES.contacto.href} className="hidden lg:inline-flex btn btn-primary btn-sm">
-          Agenda una llamada
+          Hablemos
         </a>
 
         {/* Botón menú móvil */}
@@ -216,7 +222,7 @@ export default function Navbar({ logo, path }: Props) {
             </a>
           ))}
           <a href={PAGES.contacto.href} className="btn btn-primary mt-7" onClick={() => setMenuOpen(false)}>
-            Agenda una llamada
+            Hablemos
           </a>
         </div>
       </div>

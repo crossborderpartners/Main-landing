@@ -1,0 +1,20 @@
+---
+/**
+ * Botón flotante de WhatsApp (esquina inferior derecha, en todas las páginas).
+ * El número sale de `SITE.whatsapp` (src/data/site.ts).
+ */
+import Icon from './Icon.astro';
+import { whatsappLink } from '../lib/contact';
+
+const href = whatsappLink('Hola, CrossBorder Partners. Vengo de su página web y quiero más información.');
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  class="wa-float"
+  aria-label="Escríbenos por WhatsApp (se abre en una pestaña nueva)"
+>
+  <Icon name="whatsapp" class="w-7 h-7 md:w-[30px] md:h-[30px]" />
+</a>

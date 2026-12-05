@@ -22,7 +22,7 @@ export const FAQ_EXPORT: FaqItem[] = [
   },
   {
     q: '¿Cuánto tarda y cuánto cuesta el Diagnóstico Exportador?',
-    a: 'Tarda 5 días hábiles y cuesta desde COP 800.000. Al final recibes un informe de cuatro partes: viabilidad, cumplimiento, costos y conclusiones, con un plan de acción a 30, 60 y 90 días.',
+    a: 'Tarda 5 días hábiles y el precio se cotiza a medida, según tu producto y el mercado de destino. Al final recibes un informe de cuatro partes: viabilidad, cumplimiento, costos y conclusiones, con un plan de acción a 30, 60 y 90 días.',
   },
   {
     q: '¿El pre-diagnóstico gratuito reemplaza al diagnóstico?',
@@ -91,30 +91,11 @@ export const FAQ_HUB: FaqItem[] = [
   },
   {
     q: '¿Cómo funciona un pedido mayorista?',
-    a: 'Armas tu pedido por cajas en el cotizador y te enviamos la cotización formal con precios por volumen, disponibilidad y condiciones de entrega.',
+    a: 'Nos dices qué referencias y cuántas cajas necesitas, y te enviamos la cotización formal con precios por volumen, disponibilidad y condiciones de entrega.',
   },
   {
     q: '¿Cuándo abre el catálogo en línea?',
     a: 'Está en preparación. Deja tu correo en esta página y te avisamos cuando abra, con carrito, pago seguro y portal del comprador.',
-  },
-];
-
-export const FAQ_GUYANA: FaqItem[] = [
-  {
-    q: '¿Por qué Guyana?',
-    a: 'Es la economía que más crece en el mundo desde 2022 gracias al petróleo. Según el FMI, su PIB real creció 43,8 % en 2024 y alrededor de 19 % en 2025, y la economía no petrolera creció 14 %. Ese crecimiento está impulsando la inversión y el consumo.',
-  },
-  {
-    q: '¿En qué idioma se negocia?',
-    a: 'En inglés, que es el idioma oficial: Guyana es el único país de Sudamérica con el inglés como lengua oficial. Etiquetas, fichas técnicas y documentos deben ir en inglés.',
-  },
-  {
-    q: '¿Hay un acuerdo comercial entre Colombia y Guyana?',
-    a: 'Colombia tiene un acuerdo comercial con la CARICOM, de la que Guyana hace parte. Según tu producto puede haber preferencias arancelarias; lo revisamos en la lectura de mercado.',
-  },
-  {
-    q: '¿Dónde están ustedes en Guyana?',
-    a: 'Tenemos presencia en Georgetown, la capital, y relaciones con actores del sector público y privado guyanés.',
   },
 ];
 

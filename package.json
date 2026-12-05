@@ -10,7 +10,8 @@
     "astro": "astro",
     "screenshot": "node screenshot.mjs",
     "report": "node scripts/build-sample-report.mjs",
-    "icons": "node scripts/build-icons.mjs"
+    "icons": "node scripts/build-icons.mjs",
+    "logos": "node scripts/build-client-logos.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

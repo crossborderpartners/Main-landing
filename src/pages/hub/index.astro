@@ -3,8 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolHeader from '../../components/ToolHeader.astro';
 import OtherTools from '../../components/OtherTools.astro';
 import Icon from '../../components/Icon.astro';
-import PystaQuote from '../../components/react/PystaQuote.tsx';
-import WholesaleAccountForm from '../../components/react/WholesaleAccountForm.tsx';
+import ServiceActions from '../../components/react/ServiceActions.tsx';
 import HubSignupForm from '../../components/react/HubSignupForm.tsx';
 import ProcessRoute from '../../components/react/ProcessRoute.tsx';
 import SectionHead from '../../components/SectionHead.astro';
@@ -25,7 +24,7 @@ const benefits = [
 
 <BaseLayout
   title="CrossBorder Hub: productos colombianos para compradores mayoristas en Panamá — CrossBorder Partners"
-  description="El CrossBorder Hub conecta a productores colombianos con compradores mayoristas en Panamá. Postula tu producto o abre tu cuenta mayorista y cotiza por cajas."
+  description="El CrossBorder Hub conecta a productores colombianos con compradores mayoristas en Panamá. Postula tu producto o, si compras en Panamá, cotiza tu pedido por cajas."
 >
   <ToolHeader
     crumb="CrossBorder Hub"
@@ -79,36 +78,25 @@ const benefits = [
     alt="Frutas tropicales colombianas en cajas"
   />
 
-  <!-- Cotizador -->
-  <section id="cotizador" class="section bg-cbp-paper scroll-mt-20">
-    <div class="wrap">
-      <div class="grid lg:grid-cols-[1.25fr_1fr] gap-5 lg:gap-12 items-end mb-10">
-        <div>
-          <p class="eyebrow text-cbp-green-dark mb-3">Cotizador PYSTA</p>
-          <h2 class="h2">Arma tu pedido en cajas.</h2>
-        </div>
-        <p class="lead max-w-md">Elige las referencias y la cantidad. Te respondemos con la cotización formal y la fecha de entrega.</p>
+  <!-- Compradores en Panamá -->
+  <section id="compradores" class="section bg-cbp-paper scroll-mt-20">
+    <div class="wrap grid lg:grid-cols-[1.25fr_1fr] gap-6 lg:gap-12 items-end">
+      <div>
+        <p class="eyebrow text-cbp-green-dark mb-3">Para compradores en Panamá</p>
+        <h2 class="h2 max-w-[16ch]">¿Compras en Panamá? Cuéntanos qué buscas.</h2>
       </div>
-      <PystaQuote client:visible />
-    </div>
-  </section>
-
-  <!-- Cuenta mayorista -->
-  <section id="cuenta-mayorista" class="section bg-white">
-    <div class="wrap grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-16 items-start">
-      <div class="lg:sticky lg:top-28">
-        <p class="eyebrow text-cbp-green-dark mb-3">Cuenta mayorista</p>
-        <h2 class="h2 max-w-[14ch]">Solicita tu cuenta mayorista.</h2>
-        <p class="lead mt-6">Con la cuenta accedes a precios mayoristas, pedidos recurrentes y, cuando abra, al catálogo en línea con pago seguro.</p>
-        <div class="mt-8 border-t border-cbp-line pt-5">
-          <p class="font-heading font-bold text-[0.9rem]">¿Eres productor en Colombia?</p>
-          <a href={TOOLS.apply.href} class="link-arrow mt-2 text-[0.88rem]">
-            Postula tu producto
-            <Icon name="arrowRight" class="w-4 h-4" strokeWidth={2.2} />
-          </a>
+      <div>
+        <p class="lead max-w-md">Dinos qué referencias y cuántas cajas necesitas. Te respondemos con la cotización formal, la disponibilidad y la fecha de entrega.</p>
+        <div class="mt-7">
+          <ServiceActions
+            client:visible
+            serviceId="hub"
+            note="Compro en Panamá y busco proveedores colombianos."
+            waMessage="Hola, CrossBorder Partners. Compro en Panamá y busco proveedores colombianos a través del CrossBorder Hub. ¿Me cuentan cómo funciona?"
+            scheduleLabel="Agendar una llamada"
+          />
         </div>
       </div>
-      <WholesaleAccountForm client:visible />
     </div>
   </section>
 
@@ -127,5 +115,5 @@ const benefits = [
   </section>
 
   <Faq items={FAQ_HUB} />
-  <OtherTools current="hub" />
+  <OtherTools current="apply" />
 </BaseLayout>

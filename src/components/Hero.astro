@@ -11,7 +11,7 @@ const AREA_ICON = { exportar: 'export', importar: 'import', panama: 'building', 
 const AREA_SHORT = { exportar: 'Exportar', importar: 'Importar', panama: 'Vender en Panamá', zlc: 'Zona Libre de Colón' } as const;
 const AREA_HREF = { exportar: PAGES.exportar.href, importar: PAGES.importar.href, panama: PAGES.hub.href, zlc: PAGES.zlc.href } as const;
 
-// Video libre de derechos (Mixkit), montado en 7 etapas: origen → bodega → transporte → puerto → tránsito → destino → entrega.
+// Video libre de derechos (Mixkit) en bucle: origen → bodega → transporte → puerto → tránsito → destino → entrega.
 const video = {
   poster: '/video/proceso-comercio-exterior-poster.webp',
   desktop: '/video/proceso-comercio-exterior-720.mp4',
@@ -33,7 +33,7 @@ const video = {
       >
       </div>
 
-      <div class="wrap order-first pb-8 sm:pb-10 lg:pb-12 text-white">
+      <div class="wrap pb-12 sm:pb-16 lg:pb-20 text-white">
         <h1 class="display max-w-[16ch] fade-up">
           Conectamos negocios más allá de las{' '}<span class="mark"
             >fronteras.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"

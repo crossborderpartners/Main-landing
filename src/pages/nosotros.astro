@@ -10,7 +10,6 @@ import handshake from '../assets/photos/handshake.jpg';
 import team from '../assets/photos/team.jpg';
 import panamaCity from '../assets/photos/panama-city.jpg';
 import zlcTerminal from '../assets/photos/zlc-terminal.jpg';
-import kaieteur from '../assets/photos/kaieteur.jpg';
 import { PAGES } from '../data/site';
 
 const differentiators = [
@@ -38,14 +37,13 @@ const method = [
 const places = [
   { name: 'Panamá', text: 'Comercialización con compradores mayoristas a través del CrossBorder Hub.', img: panamaCity, alt: 'Ciudad de Panamá frente al mar', href: PAGES.hub.href },
   { name: 'Zona Libre de Colón', text: 'Operación directa en el mayor centro de reexportación de las Américas.', img: zlcTerminal, alt: 'Terminal de contenedores', href: PAGES.zlc.href },
-  { name: 'Georgetown, Guyana', text: 'Relaciones con el sector público y privado del mercado que más crece.', img: kaieteur, alt: 'Cataratas de Kaieteur, Guyana', href: PAGES.guyana.href },
 ];
 // PENDIENTE: reemplazar las fotos de stock por fotos reales del equipo y de la operación.
 ---
 
 <BaseLayout
   title="Quiénes somos — CrossBorder Partners"
-  description="CrossBorder Partners es una firma de internacionalización con presencia en Panamá, la Zona Libre de Colón y Georgetown. Acompañamos a empresas que empiezan a vender o comprar fuera de su país."
+  description="CrossBorder Partners es una firma de internacionalización con presencia en Panamá y la Zona Libre de Colón. Acompañamos a empresas que empiezan a vender o comprar fuera de su país."
 >
   <ToolHeader
     crumb="Nosotros"
@@ -69,7 +67,7 @@ const places = [
         </p>
         <p class="mt-4 text-cbp-muted">
           Trabajamos con empresas colombianas que exportan o importan por primera vez, con productores que quieren vender en Panamá y con
-          compañías que evalúan operar desde la Zona Libre de Colón o entrar a Guyana.
+          compañías que evalúan operar desde la Zona Libre de Colón.
         </p>
       </div>
       <div class="photo photo-soft aspect-[4/3] reveal" style="transition-delay:0.06s">
@@ -110,13 +108,13 @@ const places = [
 
   <section class="section bg-white">
     <div class="wrap">
-      <SectionHead kicker="Dónde estamos" title="Tres puntos de la ruta." lead="Presencia donde se cierran los negocios: Panamá, la Zona Libre de Colón y Georgetown." />
-      <div class="grid md:grid-cols-3 gap-x-6 gap-y-12">
+      <SectionHead kicker="Dónde estamos" title="Dos puntos de la ruta." lead="Presencia donde se cierran los negocios: Panamá y la Zona Libre de Colón." />
+      <div class="grid md:grid-cols-2 gap-x-8 gap-y-12">
         {
           places.map((p, i) => (
             <a href={p.href} class="card-link group flex flex-col reveal" style={`transition-delay:${i * 0.05}s`}>
-              <div class="photo photo-zoom aspect-[4/3]">
-                <Image src={p.img} alt={p.alt} widths={[400, 640, 800]} sizes="(min-width:768px) 380px, 100vw" quality={70} />
+              <div class="photo photo-zoom aspect-[3/2]">
+                <Image src={p.img} alt={p.alt} widths={[480, 720, 960]} sizes="(min-width:768px) 600px, 100vw" quality={70} />
               </div>
               <h3 class="card-title mt-5 h3 text-cbp-ink">{p.name}</h3>
               <p class="mt-2 text-[0.92rem] leading-relaxed text-cbp-muted">{p.text}</p>

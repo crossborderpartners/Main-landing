@@ -249,6 +249,31 @@
   .table-clean th { text-align: left; font-family: var(--font-body); font-weight: 600; font-size: 0.8rem; color: var(--color-cbp-subtle); padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-cbp-ink); }
   .table-clean td { padding: 1rem; border-bottom: 1px solid var(--color-cbp-line); vertical-align: top; }
 
+  /* ── Franja de logos de clientes (movimiento continuo de izquierda a derecha) ── */
+  .logo-marquee {
+    --logo-gap: clamp(3rem, 6vw, 6.5rem);
+    --logo-scale: 0.72; /* móvil; 1 desde md */
+    --logo-edge: clamp(2.5rem, 12vw, 11rem); /* fundido en los bordes */
+    display: flex; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--logo-edge), #000 calc(100% - var(--logo-edge)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--logo-edge), #000 calc(100% - var(--logo-edge)), transparent);
+  }
+  .logo-marquee__group {
+    display: flex; flex-shrink: 0; align-items: center; gap: var(--logo-gap); padding-right: var(--logo-gap);
+    animation: logo-marquee 75s linear infinite;
+    will-change: transform;
+  }
+  /* Se detiene solo cuando el cursor está sobre un logo (no en los espacios entre logos). */
+  .logo-marquee:has(.logo-marquee__item:hover) .logo-marquee__group { animation-play-state: paused; }
+  .logo-marquee__item { flex-shrink: 0; display: grid; place-items: center; height: calc(6rem * var(--logo-scale)); }
+  .logo-marquee__item img {
+    display: block; width: calc(var(--w) * var(--logo-scale)); height: auto; user-select: none;
+    opacity: 0.8; transition: transform 0.5s var(--ease-spring), opacity 0.3s ease;
+  }
+  .logo-marquee__item:hover img { opacity: 1; transform: scale(1.12); }
+  @media (min-width: 768px) { .logo-marquee { --logo-scale: 1; } }
+  @media (prefers-reduced-motion: reduce) { .logo-marquee__group { animation: none; } }
+
   /* ── Scroll reveal ── */
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-spring), transform 0.8s var(--ease-spring); }
   .reveal.visible { opacity: 1; transform: none; }
@@ -258,7 +283,36 @@
   /* ── Entrada de paneles (resultados de herramientas) ── */
   .pop-in { animation: pop-in 0.45s var(--ease-spring) both; }
   .fade-up { animation: fade-up 0.6s var(--ease-spring) both; }
+
+  /* ── Botón flotante de WhatsApp (flota: lleva la sombra "float") ──
+     z-40: queda bajo el Navbar (z-50) y su menú móvil.
+     La entrada usa fill-mode `backwards` para no bloquear el transform del hover. */
+  .wa-float {
+    position: fixed; z-index: 40;
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    display: grid; place-items: center;
+    width: 3.5rem; height: 3.5rem; border-radius: 9999px;
+    background: var(--color-cbp-green); color: #fff;
+    box-shadow: var(--shadow-float);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.3s var(--ease-spring), background-color 0.18s ease;
+    animation: fade-up 0.6s var(--ease-spring) 0.5s backwards;
+  }
+  .wa-float:hover { transform: translateY(-3px); background: #249A40; }
+  .wa-float:active { transform: translateY(0) scale(0.94); background: var(--color-cbp-green-dark); }
+  .wa-float:focus-visible { outline: 2px solid var(--color-cbp-ink); outline-offset: 3px; border-radius: 9999px; }
+  @media (min-width: 768px) {
+    .wa-float {
+      right: max(1.75rem, env(safe-area-inset-right));
+      bottom: max(1.75rem, env(safe-area-inset-bottom));
+      width: 3.75rem; height: 3.75rem;
+    }
+  }
+  @media print { .wa-float { display: none; } }
 }
 
 @keyframes pop-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Dos grupos iguales lado a lado: cada uno avanza su propio ancho y el bucle no tiene salto. */
+@keyframes logo-marquee { from { transform: translateX(-100%); } to { transform: translateX(0); } }

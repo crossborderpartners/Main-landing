@@ -11,12 +11,13 @@ export const SITE = {
   email: 'crossborderpartner@gmail.com',
 
   /**
-   * PENDIENTE: número de WhatsApp en formato internacional, solo dígitos
-   * (ej. '573001234567' para Colombia o '5076XXXXXXX' para Panamá).
-   * Mientras esté vacío, los botones abren WhatsApp con el mensaje listo
-   * y el usuario elige el contacto.
+   * WhatsApp Business (+57 310 413 4358), en formato internacional y solo dígitos.
+   * Todos los botones y enlaces de WhatsApp del sitio (incluido el botón flotante)
+   * salen de aquí a través de `whatsappLink()` en `src/lib/contact.ts`.
    */
-  whatsapp: '',
+  whatsapp: '573104134358',
+  /** El mismo número, como se muestra en pantalla (página de contacto). */
+  whatsappDisplay: '+57 310 413 4358',
 
   /**
    * PENDIENTE (opcional): enlace de agenda (Calendly, Google Calendar, etc.).
@@ -24,8 +25,9 @@ export const SITE = {
    */
   bookingUrl: '',
 
-  locations: ['Panamá', 'Zona Libre de Colón', 'Georgetown, Guyana'],
-  hours: 'Lun – Vie, 8:00 a. m. – 6:00 p. m. (hora de Panamá y Colombia)',
+  locations: ['Colombia', 'Panamá'],
+  //   = espacio que no se parte: "7:00 a. m." nunca queda cortado entre dos líneas.
+  hours: 'Lun – Vie, 7:00 a. m. – 5:00 p. m. (hora de Colombia)',
 
   socials: {
     linkedin: '', // PENDIENTE: URL de LinkedIn
@@ -40,7 +42,6 @@ export const PAGES = {
   importar: { href: '/importar', title: 'Importar', short: 'Costos claros y nacionalización sin sorpresas.' },
   zlc: { href: '/zona-libre-colon', title: 'Zona Libre de Colón', short: 'Compra, almacena y redistribuye desde Panamá.' },
   hub: { href: '/hub', title: 'CrossBorder Hub', short: 'Productos colombianos para compradores en Panamá.' },
-  guyana: { href: '/guyana', title: 'Guyana', short: 'La economía que más crece en el mundo.' },
   nosotros: { href: '/nosotros', title: 'Nosotros', short: 'Quiénes somos y cómo trabajamos.' },
   contacto: { href: '/contacto', title: 'Contacto', short: 'Agenda una conversación inicial sin costo.' },
 } as const;
@@ -67,10 +68,5 @@ export const TOOLS = {
     href: '/hub/postula-tu-producto',
     title: 'Postula tu producto',
     short: 'Para productores colombianos que quieren vender en Panamá.',
-  },
-  hub: {
-    href: '/hub#cotizador',
-    title: 'Hub para compradores',
-    short: 'Cuenta mayorista y cotizador PYSTA para compradores en Panamá.',
   },
 } as const;

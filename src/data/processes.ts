@@ -231,16 +231,16 @@ export const HUB_TRACKS: RouteTrack[] = [
     label: 'Compro en Panamá',
     steps: [
       {
-        title: 'Solicitas tu cuenta mayorista',
+        title: 'Nos cuentas qué buscas',
         short: 'Tu negocio, ciudad y volumen.',
-        text: 'Nos cuentas tu tipo de negocio, tu ciudad y cuánto compras al mes. Con la cuenta accedes a precios mayoristas y pedidos recurrentes.',
-        points: ['Razón social y RUC', 'Tipo de negocio y ciudad', 'Categorías de interés'],
+        text: 'Agendas una conversación y nos cuentas tu tipo de negocio, tu ciudad, qué categorías buscas y cuánto compras al mes.',
+        points: ['Tipo de negocio y ciudad', 'Categorías de interés', 'Volumen de compra mensual'],
         service: '06',
       },
       {
-        title: 'Armas tu pedido',
-        short: 'Por cajas, en el cotizador PYSTA.',
-        text: 'Eliges las referencias y la cantidad de cajas. El cotizador te muestra el pedido mínimo y los descuentos por volumen.',
+        title: 'Armamos tu pedido',
+        short: 'Referencias y cantidades por cajas.',
+        text: 'Definimos contigo las referencias de productores colombianos y la cantidad de cajas, con el pedido mínimo y los descuentos por volumen.',
         points: ['Referencias y presentaciones', 'Pedido mínimo por referencia', 'Descuentos por volumen'],
         service: '06',
       },
@@ -257,39 +257,6 @@ export const HUB_TRACKS: RouteTrack[] = [
         text: 'Coordinamos el transporte y la nacionalización del producto colombiano hasta tu bodega o tienda.',
         points: ['Transporte desde Colombia', 'Nacionalización en Panamá', 'Entrega en tu bodega o tienda'],
         service: '06',
-      },
-    ],
-  },
-];
-
-export const GUYANA_ROUTE: RouteTrack[] = [
-  {
-    id: 'guyana',
-    label: 'Cómo entramos contigo a Guyana',
-    steps: [
-      {
-        title: 'Lectura del mercado',
-        short: '¿Hay espacio para tu producto?',
-        text: 'Revisamos la demanda, la competencia y los precios de tu producto en Guyana, y si el acuerdo comercial entre Colombia y la CARICOM le da alguna preferencia.',
-        points: ['Demanda y competencia', 'Precios de referencia', 'Preferencias arancelarias, si aplican'],
-      },
-      {
-        title: 'Requisitos de ingreso',
-        short: 'Normas, etiquetado y documentos.',
-        text: 'Identificamos los requisitos de ingreso y etiquetado. El inglés es el idioma oficial, así que etiquetas, fichas técnicas y documentos van en inglés.',
-        points: ['Normas de ingreso del producto', 'Etiquetado en inglés', 'Documentos de exportación'],
-      },
-      {
-        title: 'Contactos en Georgetown',
-        short: 'Compradores, distribuidores y aliados.',
-        text: 'Te presentamos a compradores, distribuidores y actores del sector público y privado guyanés con los que ya tenemos relación.',
-        points: ['Compradores y distribuidores', 'Aliados locales', 'Reuniones en Georgetown'],
-      },
-      {
-        title: 'Primera operación',
-        short: 'Del acuerdo al primer envío.',
-        text: 'Acompañamos la negociación, la logística y el primer despacho, para que la primera operación salga bien y se pueda repetir.',
-        points: ['Negociación y contrato', 'Logística desde Colombia', 'Seguimiento del primer despacho'],
       },
     ],
   },

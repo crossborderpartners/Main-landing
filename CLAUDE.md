@@ -37,13 +37,14 @@
 - `legacy/` holds the original single-file site for reference only — do not edit or serve it.
 
 ## Content & Data (editable without touching the design)
-- Site map: `/` (summary + finder), `/servicios`, `/exportar`, `/importar`, `/zona-libre-colon` (includes the ZLC test; `/herramientas/zona-libre-colon` redirects there via `astro.config.mjs`), `/hub`, `/hub/postula-tu-producto`, `/guyana`, `/nosotros`, `/contacto`, plus `/herramientas/pre-diagnostico-exportacion` and `/herramientas/costo-importacion`.
+- Site map: `/` (summary + finder), `/servicios`, `/exportar`, `/importar`, `/zona-libre-colon` (includes the ZLC test; `/herramientas/zona-libre-colon` redirects there via `astro.config.mjs`), `/hub` (buyers book a call from there; there is no buyer quote tool), `/hub/postula-tu-producto`, `/nosotros`, `/contacto`, plus `/herramientas/pre-diagnostico-exportacion` and `/herramientas/costo-importacion`.
 - `src/data/site.ts` — email, WhatsApp number, booking URL, page routes (`PAGES`) and tool routes (`TOOLS`).
-- `src/data/processes.ts` — the step-by-step routes (export, import, ZLC, Hub producer/buyer, Guyana) shown by `ProcessRoute.tsx`. `src/data/faqs.ts` — FAQs per page (also emitted as FAQPage JSON-LD). `src/data/guyana.ts` — IMF figures, facts and sectors.
+- `src/data/processes.ts` — the step-by-step routes (export, import, ZLC, Hub producer/buyer) shown by `ProcessRoute.tsx`. `src/data/faqs.ts` — FAQs per page (also emitted as FAQPage JSON-LD).
 - "Agendar" (`scheduleService` in `src/lib/contact.ts`) goes to `/contacto#formulario-contacto` with the service and note pre-filled (or to `bookingUrl` if set).
-- Hero video: `public/video/proceso-comercio-exterior-{720,480}.mp4` + poster, a 7-chapter montage (Mixkit free license) built with ffmpeg: 7 clips × 4.5 s with 0.7 s crossfades, so each chapter starts every 3.8 s (`HeroVideo.tsx`). If you re-cut it, keep that timing or update `STEP` there.
+- Hero video: `public/video/proceso-comercio-exterior-{720,480}.mp4` + poster, a montage of 7 clips (Mixkit free license) built with ffmpeg. `HeroVideo.tsx` just plays it muted in a loop, with no controls or chapter bar (the client asked to remove them); with "reduce motion" on it stays on the poster.
 - `src/data/services.ts` — the 7 services (name, includes, duration, price) + the "¿Cuál servicio necesito?" situations. `null` price/duration renders "Cotización a medida" / "Según alcance".
-- `src/data/export-check.ts`, `import-costs.ts`, `zlc.ts`, `pysta.ts` — questions, reference rates, ZLC figures and the PYSTA catalog for each tool.
+- `src/data/export-check.ts`, `import-costs.ts`, `zlc.ts` — questions, reference rates and ZLC figures for each tool.
+- `src/data/clients.ts` — client logos in the home "Marcas con las que hemos trabajado" band (`ClientLogos.astro`). Originals live in `logos/`; `npm run logos` (`scripts/build-client-logos.mjs`) turns them into white transparent PNGs in `src/assets/clients/`.
 - `src/lib/leads.ts` — every form posts here; set `PUBLIC_LEADS_ENDPOINT` in `.env` (see `.env.example`).
 - Search the code for `PENDIENTE` to find values the CrossBorder team still has to confirm.
 - Sample report PDF: edit `scripts/sample-report/report.html`, then `npm run report` (writes `public/descargas/…pdf` and the page previews in `src/assets/report/`). Favicons: `npm run icons`.

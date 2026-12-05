@@ -14,17 +14,22 @@ export interface Figure {
   /** true = sin separador de miles (para años). */
   plain?: boolean;
   label: string;
+  /** true = también sale en la sección de la Zona Libre de la página de inicio (se muestran 2). */
+  home?: boolean;
 }
 
 export const ZLC_FIGURES: Figure[] = [
   { value: 1948, plain: true, label: 'año de creación de la Zona Libre' },
   { value: 1064, suffix: ' ha', label: 'de área franca dividida en nueve sectores' },
-  { value: 27886, prefix: 'US$ ', suffix: ' M', label: 'de movimiento comercial en 2025' },
-  { value: 11.9, decimals: 1, prefix: '+', suffix: ' %', label: 'de crecimiento frente a 2024' },
+  { value: 27886, prefix: 'US$ ', suffix: ' M', label: 'de movimiento comercial en 2025', home: true },
+  { value: 11.9, decimals: 1, prefix: '+', suffix: ' %', label: 'de crecimiento frente a 2024', home: true },
 ];
 
 export const ZLC_SOURCES =
   'Fuentes: Ministerio de Comercio e Industrias de Panamá (área y sectores) e informe anual de la Zona Libre de Colón (movimiento comercial 2025).';
+
+/** Fuente de las cifras marcadas con `home` (sección de la página de inicio). */
+export const ZLC_HOME_SOURCE = 'Fuente: informe anual de la Zona Libre de Colón (movimiento comercial 2025).';
 
 export type Fit = 'green' | 'amber' | 'red';
 

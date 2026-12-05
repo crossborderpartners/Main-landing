@@ -6,7 +6,6 @@ import { formToObject, submitLead } from '../../lib/leads';
 
 const OPTIONS = [
   ...SERVICES.map((s) => ({ value: s.id, label: `${s.id} · ${s.name}` })),
-  { value: 'guyana', label: 'Mercado de Guyana' },
   { value: 'hub', label: 'CrossBorder Hub (compradores)' },
   { value: 'otro', label: 'Otro / aún no lo sé' },
 ];
@@ -129,7 +128,7 @@ export default function ContactForm() {
         />
       </div>
       <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Enviando…' : 'Enviar y agendar la llamada'}
+        {status === 'sending' ? 'Enviando…' : 'Hablemos'}
         <Icon name="arrowRight" className="btn-arrow w-4 h-4" strokeWidth={2.2} />
       </button>
       {status === 'error' && (

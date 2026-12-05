@@ -56,7 +56,7 @@ export default function ServiceFinder() {
   };
 
   const waMessage = isBuyer
-    ? `Hola, CrossBorder Partners. Compro en Panamá y busco proveedores colombianos a través del CrossBorder Hub. ¿Me cuentan cómo abrir una cuenta mayorista?`
+    ? `Hola, CrossBorder Partners. Compro en Panamá y busco proveedores colombianos a través del CrossBorder Hub. ¿Me cuentan cómo funciona?`
     : `Hola, CrossBorder Partners. Me interesa el servicio ${service.id} · ${service.name}. Mi situación: ${situation.label.charAt(0).toLowerCase()}${situation.label.slice(1)}. ¿Podemos hablar?`;
 
   return (
@@ -133,7 +133,7 @@ export default function ServiceFinder() {
               </p>
               <h3 className="mt-2 font-heading font-extrabold text-[1.6rem] sm:text-[1.9rem] leading-[1.1] tracking-tight text-cbp-ink">{service.name}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-cbp-muted">
-                {isBuyer ? 'Abre tu cuenta mayorista, arma tu pedido de productos colombianos y recibe tu cotización.' : service.summary}
+                {isBuyer ? 'Cuéntanos qué buscas, armamos contigo tu pedido de productos colombianos y recibes tu cotización.' : service.summary}
               </p>
 
               <p className="mt-7 text-[0.84rem] font-semibold text-cbp-ink">Qué incluye</p>
@@ -160,15 +160,13 @@ export default function ServiceFinder() {
 
             <div className="p-6 sm:px-8 sm:py-7">
               <div className="flex flex-wrap gap-2.5">
-                {isBuyer ? (
-                  <a href={TOOLS.hub.href} className="btn btn-primary flex-1 sm:flex-none">
-                    Abrir cuenta mayorista
-                  </a>
-                ) : (
-                  <button type="button" className="btn btn-primary flex-1 sm:flex-none" onClick={() => scheduleService(service.id, `Situación: ${situation.label}`)}>
-                    Agendar este servicio
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="btn btn-primary flex-1 sm:flex-none"
+                  onClick={() => scheduleService(isBuyer ? 'hub' : service.id, `Situación: ${situation.label}`)}
+                >
+                  Agendar este servicio
+                </button>
                 <a href={whatsappLink(waMessage)} target="_blank" rel="noopener" className="btn btn-ghost flex-1 sm:flex-none">
                   <Icon name="whatsapp" className="w-[18px] h-[18px] text-cbp-green-dark" />
                   WhatsApp

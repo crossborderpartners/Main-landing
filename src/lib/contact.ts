@@ -15,7 +15,7 @@ const STORAGE_KEY = 'cbp:service';
  * "Agendar": si hay enlace de agenda lo abre; si no, lleva al formulario
  * de contacto con el servicio y la nota ya cargados.
  */
-export function scheduleService(serviceId: ServiceId | 'guyana' | 'hub', note = '') {
+export function scheduleService(serviceId: ServiceId | 'hub', note = '') {
   if (SITE.bookingUrl) {
     window.open(SITE.bookingUrl, '_blank', 'noopener');
     return;

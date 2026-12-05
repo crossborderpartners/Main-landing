@@ -1,0 +1,47 @@
+---
+/**
+ * Franja de logos de clientes en movimiento continuo, de izquierda a derecha.
+ * Al pasar sobre un logo, ese logo crece un poco y la franja se detiene (solo CSS).
+ * Los clientes se editan en src/data/clients.ts.
+ */
+import { Image } from 'astro:assets';
+import { CLIENTS } from '../data/clients';
+
+// Área de referencia por logo (px² en escritorio) y alto máximo: iguala el peso visual
+// entre logos muy anchos (Te Lo Compro) y logos compactos (PYSTA).
+const AREA = 12000;
+const MAX_H = 80;
+const logos = CLIENTS.map((c) => {
+  const ratio = c.logo.width / c.logo.height;
+  const h = Math.min(MAX_H, Math.sqrt(AREA / ratio)) * (c.scale ?? 1);
+  return { ...c, w: Math.round(h * ratio) };
+});
+
+// Cada grupo repite la lista hasta ~12 logos para cubrir pantallas anchas.
+// Se pintan dos grupos iguales: mientras uno sale por la derecha, el otro entra por la izquierda.
+const repeat = Math.max(1, Math.ceil(12 / logos.length));
+const group = Array.from({ length: repeat }, () => logos).flat();
+---
+
+<section aria-labelledby="clientes-titulo" class="bg-dark grain overflow-hidden py-[clamp(3rem,6vw,4.75rem)]">
+  <div class="wrap">
+    <h2 id="clientes-titulo" class="text-center text-[clamp(1.5rem,2.6vw,2.1rem)] reveal">Marcas con las que hemos trabajado</h2>
+    <ul class="sr-only">
+      {CLIENTS.map((c) => <li>{c.name}</li>)}
+    </ul>
+  </div>
+
+  <div class="logo-marquee mt-7 lg:mt-10 reveal" aria-hidden="true">
+    {
+      [0, 1].map(() => (
+        <ul class="logo-marquee__group">
+          {group.map((l) => (
+            <li class="logo-marquee__item" style={`--w:${l.w}px`}>
+              <Image src={l.logo} alt="" width={l.w * 2} loading="eager" fetchpriority="low" draggable="false" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</section>

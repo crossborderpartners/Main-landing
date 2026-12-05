@@ -1,0 +1,93 @@
+---
+/** Sección de la Zona Libre de Colón en la página de inicio (servicio 07). Cifras en src/data/zlc.ts. */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import canalLocks from '../assets/photos/canal-locks.jpg';
+import { whatsappLink } from '../lib/contact';
+import { ZLC_FIGURES, ZLC_HOME_SOURCE, type Figure } from '../data/zlc';
+import { PAGES } from '../data/site';
+
+const stats = ZLC_FIGURES.filter((f) => f.home).slice(0, 2);
+
+// Mismo formato que las cifras de /zona-libre-colon (CountUp.tsx).
+const num = (f: Figure) =>
+  f.plain
+    ? String(f.value)
+    : new Intl.NumberFormat('es-CO', { minimumFractionDigits: f.decimals ?? 0, maximumFractionDigits: f.decimals ?? 0 }).format(f.value);
+// Los afijos con letras ("US$", "M") van más pequeños para que la cifra mande; los símbolos ("+", "%") van a tamaño completo.
+const wordy = (s?: string) => !!s && /[a-z]/i.test(s);
+
+const wa = whatsappLink('Hola, CrossBorder Partners. Me interesa operar desde la Zona Libre de Colón. ¿Podemos hablar?');
+---
+
+<section id="zona-libre" class="section bg-dark on-dark relative overflow-hidden">
+  <div class="wrap relative grid lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-20 items-center">
+    <div class="reveal">
+      <!-- Bandera de Panamá -->
+      <svg viewBox="0 0 450 300" class="h-9 w-auto rounded-[2px]" role="img" aria-label="Bandera de Panamá">
+        <rect width="450" height="300" fill="#fff"></rect>
+        <rect x="225" width="225" height="150" fill="#DA121A"></rect>
+        <rect y="150" width="225" height="150" fill="#072357"></rect>
+        <path
+          d="M0-1L.2245-.309L.9511-.309L.3633.118L.5878.809L0 .382L-.5878.809L-.3633.118L-.9511-.309L-.2245-.309Z"
+          fill="#072357"
+          transform="translate(112.5 75) scale(42)"></path>
+        <path
+          d="M0-1L.2245-.309L.9511-.309L.3633.118L.5878.809L0 .382L-.5878.809L-.3633.118L-.9511-.309L-.2245-.309Z"
+          fill="#DA121A"
+          transform="translate(337.5 225) scale(42)"></path>
+      </svg>
+
+      <h2 class="h2 mt-8 max-w-[16ch]">La oportunidad está en la Zona Libre de Colón.</h2>
+      <p class="mt-6 text-[1.05rem] leading-relaxed text-white/75 max-w-xl">
+        Es el mayor centro de reexportación de las Américas. Desde Colón se compra, almacena y redistribuye mercancía hacia Latinoamérica y
+        el Caribe sin pagar impuestos de importación mientras está dentro de la zona, y llega a la región en días, no en semanas.
+      </p>
+      <p class="mt-4 text-white/60 max-w-xl">
+        Operamos dentro de la Zona Libre, no desde la distancia. Comparamos operar desde Colón frente a importar directo, conseguimos
+        proveedores dentro de la zona y coordinamos almacenaje, reexportación y distribución.
+      </p>
+
+      <dl class="mt-10 grid sm:grid-cols-2 gap-x-10 max-w-xl">
+        {
+          stats.map((s) => (
+            <div class="border-t border-white/20 pt-5 pb-6">
+              <dt class="sr-only">{s.label}</dt>
+              <dd>
+                <span class="block whitespace-nowrap font-heading font-extrabold text-5xl lg:text-[3.4rem] leading-none tracking-tight text-cbp-bright num">
+                  {s.prefix && (wordy(s.prefix) ? <span class="text-[0.5em] mr-[0.18em]">{s.prefix.trim()}</span> : s.prefix)}
+                  {num(s)}
+                  {s.suffix && (wordy(s.suffix) ? <span class="text-[0.5em] ml-[0.12em]">{s.suffix.trim()}</span> : s.suffix)}
+                </span>
+                <span class="block mt-3 text-[0.88rem] leading-snug text-white/70">{s.label}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="text-[0.74rem] text-white/45">{ZLC_HOME_SOURCE}</p>
+
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={PAGES.zlc.href} class="btn btn-primary">
+          Conocer la Zona Libre de Colón
+          <Icon name="arrowRight" class="btn-arrow w-4 h-4" strokeWidth={2.2} />
+        </a>
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-ghost-light"><Icon name="whatsapp" class="w-[18px] h-[18px]" />Escríbenos</a>
+      </div>
+    </div>
+
+    <figure class="reveal" style="transition-delay:0.08s">
+      <div class="photo photo-gold aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
+        <Image
+          src={canalLocks}
+          alt="Buque portacontenedores cruzando las esclusas del Canal de Panamá"
+          widths={[640, 960, 1280]}
+          sizes="(min-width:1024px) 520px, 100vw"
+          quality={70}
+          class="object-[58%_50%]"
+        />
+      </div>
+      <figcaption class="mt-3 text-[0.8rem] text-white/50">Canal de Panamá. La Zona Libre de Colón está en su entrada por el Atlántico.</figcaption>
+    </figure>
+  </div>
+</section>

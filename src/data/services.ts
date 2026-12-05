@@ -6,19 +6,22 @@
  * cada herramienta.
  *
  * Datos confirmados en el brief:
- *   01 Diagnóstico Exportador .......... desde COP 800.000 · 5 días hábiles
- *   04 Asesoría Básica de Importación ... desde COP 500.000 (incluye la matriz de costos)
+ *   01 Diagnóstico Exportador .......... 5 días hábiles
+ *   04 Asesoría Básica de Importación ... incluye la matriz de costos
  *   06 Comercialización en Panamá (Hub)
  *   07 Trading y Zona Libre de Colón
  *
- * PENDIENTE: confirmar nombre, alcance, duración y precio de 02, 03 y 05, y la
- * duración/precio de 04, 06 y 07. Mientras `priceFrom` o `duration` sean `null`,
- * el sitio muestra "Según alcance" en lugar de inventar una cifra.
+ * Precios: todos los servicios se cotizan a medida (decisión del equipo, dic. 2026),
+ * por eso `priceFrom` es `null` y el sitio muestra "Cotización a medida".
+ *
+ * PENDIENTE: confirmar nombre, alcance y duración de 02, 03 y 05, y la duración
+ * de 04, 06 y 07. Mientras `duration` sea `null`, el sitio muestra "Según alcance"
+ * en lugar de inventar una cifra.
  */
 
 export type ServiceId = '01' | '02' | '03' | '04' | '05' | '06' | '07';
 export type ServiceArea = 'exportar' | 'importar' | 'panama' | 'zlc';
-export type ToolKey = 'export' | 'import' | 'zlc' | 'apply' | 'hub';
+export type ToolKey = 'export' | 'import' | 'zlc' | 'apply';
 
 export interface Service {
   id: ServiceId;
@@ -48,7 +51,7 @@ export const SERVICES: Service[] = [
       'Informe con semáforo: viabilidad, cumplimiento, costos y conclusiones',
     ],
     duration: '5 días hábiles',
-    priceFrom: 800000,
+    priceFrom: null,
     tool: 'export',
   },
   {
@@ -93,7 +96,7 @@ export const SERVICES: Service[] = [
       'Recomendación de Incoterm y modalidad de transporte',
     ],
     duration: null, // PENDIENTE: confirmar duración
-    priceFrom: 500000,
+    priceFrom: null,
     tool: 'import',
   },
   {
@@ -154,7 +157,7 @@ export const AREAS: { id: ServiceArea; label: string; hint: string }[] = [
 
 /**
  * La tabla "¿Cuál servicio necesito?": cada situación lleva a un servicio.
- * `audience: 'buyer'` cambia los botones del resultado hacia el Hub de compradores.
+ * `audience: 'buyer'` adapta el resultado a compradores del Hub ("Agendar" preselecciona "CrossBorder Hub (compradores)").
  */
 export interface Situation {
   id: string;

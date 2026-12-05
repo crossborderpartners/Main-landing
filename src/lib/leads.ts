@@ -1,5 +1,5 @@
 /**
- * Envío de formularios (contacto, descargas, postulaciones, cuentas mayoristas…).
+ * Envío de formularios (contacto, descargas, postulaciones, herramientas…).
  * ─────────────────────────────────────────────────────────────────────────────
  * PENDIENTE: conectar un receptor. Basta con definir la variable de entorno
  * `PUBLIC_LEADS_ENDPOINT` (en un archivo `.env`) con la URL de un servicio que
@@ -18,8 +18,6 @@ export type LeadType =
   | 'estimador-importacion'
   | 'test-zona-libre'
   | 'postulacion-producto'
-  | 'cuenta-mayorista'
-  | 'cotizacion-pysta'
   | 'hub-acceso-anticipado';
 
 const ENDPOINT = import.meta.env.PUBLIC_LEADS_ENDPOINT as string | undefined;

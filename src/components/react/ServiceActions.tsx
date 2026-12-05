@@ -1,9 +1,9 @@
 import Icon from './Icon';
-import type { ServiceId } from '../../data/services';
 import { scheduleService, whatsappLink } from '../../lib/contact';
 
 interface Props {
-  serviceId: ServiceId;
+  /** Servicio (o 'hub' para compradores) que queda preseleccionado en el formulario de contacto. */
+  serviceId: Parameters<typeof scheduleService>[0];
   /** Nota que llega al formulario de contacto (p. ej. el resultado de la herramienta). */
   note?: string;
   waMessage: string;

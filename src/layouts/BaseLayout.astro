@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Navbar from '../components/react/Navbar.tsx';
 import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import logoPrincipal from '../assets/brand/logo-principal-crop.png';
 import { SITE } from '../data/site';
 
@@ -28,7 +29,7 @@ const orgJsonLd = {
   name: SITE.name,
   slogan: SITE.tagline,
   email: SITE.email,
-  areaServed: ['Colombia', 'Panamá', 'Guyana'],
+  areaServed: ['Colombia', 'Panamá'],
   knowsAbout: ['Exportación', 'Importación', 'Zona Libre de Colón', 'Comercio exterior'],
 };
 ---
@@ -60,6 +61,7 @@ const orgJsonLd = {
       <slot />
     </main>
     <Footer />
+    <WhatsAppFloat />
 
     <script>
       // Scroll reveal: muestra cada `.reveal` al entrar en pantalla.

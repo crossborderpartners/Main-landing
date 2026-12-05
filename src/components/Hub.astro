@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import HubSignupForm from './react/HubSignupForm.tsx';
 import avocados from '../assets/photos/avocados.jpg';
 import panamaCity from '../assets/photos/panama-city.jpg';
-import { TOOLS } from '../data/site';
+import { PAGES, TOOLS } from '../data/site';
 
 const sides = [
   {
@@ -19,11 +19,11 @@ const sides = [
   },
   {
     who: 'Si compras en Panamá',
-    title: 'Cuenta mayorista y cotizador PYSTA',
-    text: 'Abre tu cuenta mayorista y arma tu pedido de productos colombianos. Recibes la cotización con precios por volumen y condiciones de entrega.',
-    points: ['Solicitud de cuenta mayorista', 'Cotizador de productos PYSTA', 'Entrega en Panamá'],
-    cta: 'Ir al Hub de compradores',
-    href: TOOLS.hub.href,
+    title: 'Producto colombiano al por mayor',
+    text: 'Cuéntanos qué buscas y armamos contigo tu pedido de productos colombianos. Recibes la cotización con precios por volumen y condiciones de entrega.',
+    points: ['Productores colombianos verificados', 'Precios por volumen', 'Entrega en Panamá'],
+    cta: 'Ver cómo comprar en el Hub',
+    href: `${PAGES.hub.href}#compradores`,
     img: panamaCity,
     alt: 'Ciudad de Panamá frente al mar',
   },

@@ -14,13 +14,12 @@ const columns = [
   },
   {
     title: 'Herramientas',
-    links: [TOOLS.finder, TOOLS.export, TOOLS.import, TOOLS.zlc, TOOLS.apply, TOOLS.hub].map((t) => ({ href: t.href, label: t.title })),
+    links: [TOOLS.finder, TOOLS.export, TOOLS.import, TOOLS.zlc, TOOLS.apply].map((t) => ({ href: t.href, label: t.title })),
   },
   {
     title: 'Empresa',
     links: [
       { href: PAGES.nosotros.href, label: 'Quiénes somos' },
-      { href: PAGES.guyana.href, label: 'Mercado de Guyana' },
       { href: '/exportar#muestra', label: 'Muestra del informe' },
       { href: PAGES.contacto.href, label: 'Contacto' },
     ],
